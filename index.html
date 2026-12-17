@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Sanderson Cardoso — Designer e Desenvolvedor de Apps. Engenharia de Automação e IA aplicada: transformo IA em soluções reais para negócios, marcas e cidades.">
+<meta property="og:title" content="Sanderson Cardoso — Portfólio">
+<meta property="og:description" content="Design que move ideias. Projetos, experimentações e soluções digitais.">
+<meta property="og:image" content="assets/asset-97646fddf9.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0b'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' fill='%23f2efe9' text-anchor='middle'%3ESC%3C/text%3E%3C/svg%3E">
+<title>Sanderson Cardoso — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--ink:#f2efe9;--mut:#9b978e;--line:rgba(242,239,233,.14);--acc:#c9a45c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+::selection{background:var(--acc);color:#0a0a0b}
+/* ---------- topo ---------- */
+header{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);mix-blend-mode:difference}
+.logo{font-weight:800;letter-spacing:.14em;font-size:13px;line-height:1.35}
+.logo small{display:block;font-weight:500;letter-spacing:.22em;font-size:9px;color:#cfcbc2}
+nav.top{display:flex;gap:26px;align-items:center;font-size:11px;letter-spacing:.18em;font-weight:600}
+nav.top a{padding:10px 2px}
+nav.top a:hover{color:var(--acc)}
+@media(max-width:760px){nav.top a.hide{display:none}}
+@media(max-width:620px){nav.top a.cta{display:none}.logo{font-size:11px}}
+/* menu overlay */
+#menu{position:fixed;inset:0;z-index:70;background:#0a0a0bf2;backdrop-filter:blur(14px);display:none;flex-direction:column;justify-content:center;padding:0 clamp(22px,7vw,90px)}
+#menu.open{display:flex}
+#menu a.big{font-size:clamp(38px,8vw,84px);font-weight:800;font-stretch:115%;line-height:1.12;letter-spacing:-.01em;padding:6px 0}
+#menu a.big:hover{color:var(--acc);transform:translateX(10px)}
+#menu a.big{transition:.3s}
+#menu .close{position:absolute;top:16px;right:clamp(18px,4vw,48px);font-size:12px;letter-spacing:.2em;padding:12px}
+/* ---------- hero / ribbon ---------- */
+#hero{height:320vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.25;background:radial-gradient(62% 52% at 50% 50%,rgba(201,164,92,.15),rgba(201,164,92,0) 70%)}
+#hero-cards{position:absolute;inset:0;z-index:2;perspective:1400px;overflow:hidden}
+.hcard{position:absolute;left:50%;top:50%;width:min(30vw,460px);aspect-ratio:16/10;cursor:pointer;opacity:1;will-change:transform,opacity;box-shadow:0 34px 90px rgba(0,0,0,.62);background:#161617;outline:none}
+.hcard:focus-visible{box-shadow:0 0 0 2px var(--acc),0 34px 90px rgba(0,0,0,.62)}
+.hcard img,.hcard video{width:100%;height:100%;object-fit:cover;display:block;border:1px solid rgba(242,239,233,.10)}
+.hcard .num{position:absolute;top:12px;left:14px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.hcard .cap{position:absolute;left:14px;bottom:12px;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 16px rgba(0,0,0,.95)}
+.hcard .glabel{position:absolute;left:0;right:0;top:calc(100% + 12px);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);line-height:1.55;opacity:0;pointer-events:none}
+.hcard .glabel b{display:block;color:var(--ink);font-weight:700;font-size:11px}
+.hcard .glabel span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Abertura: cartoes totalmente fora da visao nas laterais; surgem
+   assim que o scroll comeca (o JS assume e anima a entrada). */
+#hero-cards .hcard:nth-child(1){transform:translate(-50%,-50%) translate(-72vw,-19vh) rotateY(38deg) rotateZ(-4deg) scale(.82)}
+#hero-cards .hcard:nth-child(2){transform:translate(-50%,-50%) translate(72vw,-19vh) rotateY(-38deg) rotateZ(4deg) scale(.82)}
+#hero-cards .hcard:nth-child(3){transform:translate(-50%,-50%) translate(-72vw,17vh) rotateY(42deg) rotateZ(3deg) scale(.78)}
+#hero-cards .hcard:nth-child(4){transform:translate(-50%,-50%) translate(72vw,17vh) rotateY(-42deg) rotateZ(-3deg) scale(.78)}
+#hero-cards .hcard:nth-child(5){transform:translate(-50%,-50%) translate(-72vw,-2vh) rotateY(46deg) rotateZ(-2deg) scale(.74)}
+#hero-cards .hcard:nth-child(6){transform:translate(-50%,-50%) translate(72vw,-2vh) rotateY(-46deg) rotateZ(2deg) scale(.74)}
+@media(max-width:760px){.hcard{width:44vw}
+#hero-cards .hcard:nth-child(1){transform:translate(-50%,-50%) translate(-74vw,-24vh) rotateY(34deg) scale(.85)}
+#hero-cards .hcard:nth-child(2){transform:translate(-50%,-50%) translate(74vw,-24vh) rotateY(-34deg) scale(.85)}
+#hero-cards .hcard:nth-child(3){transform:translate(-50%,-50%) translate(-74vw,22vh) rotateY(38deg) scale(.8)}
+#hero-cards .hcard:nth-child(4){transform:translate(-50%,-50%) translate(74vw,22vh) rotateY(-38deg) scale(.8)}
+#hero-cards .hcard:nth-child(5){transform:translate(-50%,-50%) translate(-74vw,-1vh) rotateY(42deg) scale(.76)}
+#hero-cards .hcard:nth-child(6){transform:translate(-50%,-50%) translate(74vw,-1vh) rotateY(-42deg) scale(.76)}}
+/* Fallback CSS puro (scroll-driven) enquanto o JS do hero nao assume */
+@supports (animation-timeline: view()){
+ html:not(.hero-live) .headline .l1{animation:heroOpenL linear both;animation-timeline:view();animation-range:exit 0% exit 55%}
+ html:not(.hero-live) .headline .l2{animation:heroOpenR linear both;animation-timeline:view();animation-range:exit 0% exit 55%}
+ @keyframes heroOpenL{to{transform:translateX(-46vw) translateY(-7vh);opacity:0}}
+ @keyframes heroOpenR{to{transform:translateX(46vw) translateY(7vh);opacity:0}}
+}
+.headline{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none;z-index:3;text-align:center}
+.headline h1{font-size:clamp(32px,9.6vw,156px);text-shadow:0 4px 40px rgba(0,0,0,.55);line-height:.92;font-weight:850;font-stretch:118%;letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap}
+.headline .l1{transform:translateX(-3vw)}
+.headline .l2{transform:translateX(3vw);color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.headline .l2 em{font-style:normal;color:var(--acc);-webkit-text-stroke:0}
+.sub{position:absolute;left:50%;top:calc(50% + clamp(90px,17vw,220px));transform:translateX(-50%);width:min(560px,86vw);text-align:center;color:#d8d4ca;text-shadow:0 2px 18px rgba(0,0,0,.8);font-size:clamp(14px,1.6vw,18px);line-height:1.55;z-index:3;pointer-events:none}
+.hud{position:absolute;z-index:4;font-size:11px;letter-spacing:.16em;line-height:1.7;text-transform:uppercase}
+.hud.bl{left:clamp(18px,4vw,48px);bottom:34px;max-width:330px;text-transform:none;letter-spacing:.02em;font-size:13px;color:var(--mut)}
+.hud.br{right:clamp(18px,4vw,48px);bottom:34px;text-align:right}
+.hud .cats{color:var(--mut);margin-top:8px}
+.hud a,.hud button{letter-spacing:.16em;font-weight:700;font-size:11px;text-transform:uppercase;padding:10px 0;display:inline-block}
+.hud a:hover{color:var(--acc)}
+.scrollhint{display:flex;align-items:center;gap:10px;justify-content:flex-end;color:var(--mut)}
+.scrollhint i{display:block;width:1px;height:42px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
+@media(max-width:760px){.hud.bl{display:none}}
+#tip{position:fixed;z-index:55;pointer-events:none;background:var(--ink);color:#0a0a0b;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;opacity:0;transition:opacity .15s;white-space:nowrap}
+.progress{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);width:0;z-index:5}
+/* ---------- seções ---------- */
+section.blk{padding:clamp(70px,11vw,150px) clamp(18px,4vw,48px);border-top:1px solid var(--line)}
+.kick{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.24em;color:var(--acc);text-transform:uppercase;margin-bottom:20px}
+h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;max-width:14ch}
+.lead{color:var(--mut);font-size:clamp(15px,1.7vw,19px);line-height:1.65;max-width:62ch;margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,34px);margin-top:clamp(36px,5vw,64px)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{text-align:left;padding:0;display:block;width:100%}
+.card .ph{overflow:hidden;background:#161617;aspect-ratio:16/10;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;filter:saturate(.92)}
+.card:hover img{transform:scale(1.05);filter:saturate(1.05)}
+.card .meta{display:flex;justify-content:space-between;gap:14px;padding:16px 2px 0;border-top:1px solid var(--line);margin-top:16px}
+.card h3{font-size:19px;font-weight:750;font-stretch:108%}
+.card p{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:6px;max-width:42ch}
+.tag{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);white-space:nowrap;padding-top:4px}
+.tag.dim{color:var(--mut)}
+/* linhas tipográficas */
+.rows{margin-top:clamp(30px,4vw,54px);border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:64px 1fr 1.2fr auto;gap:22px;align-items:baseline;width:100%;text-align:left;padding:26px 6px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+.row:hover{background:#121213;padding-left:18px}
+.row .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut)}
+.row h3{font-size:clamp(21px,3vw,36px);font-weight:780;font-stretch:110%}
+.row p{color:var(--mut);font-size:14px;line-height:1.55}
+@media(max-width:760px){.row{grid-template-columns:1fr auto}.row .n{display:none}.row p{grid-column:1/-1}}
+
+/* ---------- carrossel de projetos ---------- */
+.projects{overflow:hidden}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(30px,4vw,48px)}
+.filters button{border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);transition:.25s;min-height:44px}
+.filters button:hover{color:var(--ink);border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#0a0a0b;border-color:var(--ink)}
+.filters button sup{font-family:"JetBrains Mono",monospace;font-size:9px;margin-left:6px;color:var(--acc)}
+.filters button[aria-pressed="true"] sup{color:#0a0a0b}
+.car-bar{display:flex;align-items:center;gap:20px;margin-top:clamp(26px,3.5vw,40px)}
+.car-count{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--mut);white-space:nowrap}
+.car-count b{color:var(--ink);font-weight:500}
+.car-prog{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.car-prog i{position:absolute;inset:0 auto 0 0;width:4%;background:var(--acc);transition:width .18s ease-out}
+.car-arrows{display:flex;gap:10px}
+.car-arrows button{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;font-size:19px;display:grid;place-items:center;transition:.25s}
+.car-arrows button:hover:not(:disabled){background:var(--ink);color:#0a0a0b;border-color:var(--ink)}
+.car-arrows button:disabled{opacity:.28;cursor:default}
+.carousel{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:clamp(18px,4vw,48px);margin:clamp(22px,3vw,34px) calc(-1*clamp(18px,4vw,48px)) 0;padding:4px clamp(18px,4vw,48px) 10px;scrollbar-width:none;cursor:grab;outline:none}
+.carousel::-webkit-scrollbar{display:none}
+.carousel:focus-visible{box-shadow:inset 0 0 0 1px var(--acc)}
+.carousel.dragging{scroll-snap-type:none;cursor:grabbing}
+.carousel.dragging *{pointer-events:none}
+.pcard{flex:0 0 clamp(320px,36vw,500px);scroll-snap-align:start;text-align:left;cursor:pointer}
+.pcard[hidden]{display:none}
+.pcard .ph{overflow:hidden;background:#141415;aspect-ratio:16/9;position:relative;border:1px solid rgba(242,239,233,.07)}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s;filter:saturate(.94)}
+.pcard:hover img,.pcard:focus-visible img{transform:scale(1.04);filter:saturate(1.06)}
+.pcard:focus-visible{outline:1px solid var(--acc);outline-offset:6px}
+.pcard .num{position:absolute;top:16px;left:18px;z-index:2;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.pcard .badge{position:absolute;top:14px;right:14px;z-index:2;background:rgba(10,10,11,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.pcard .badge.live{color:var(--acc)}
+.pcard .ptype{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3.4vw,44px);background:radial-gradient(120% 130% at 85% 0%,#211d16 0%,#141415 52%)}
+.pcard .ptype .mono{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.pcard .ptype .word{font-size:clamp(30px,3.6vw,52px);font-weight:850;font-stretch:114%;line-height:.98;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.3px rgba(242,239,233,.75);max-width:11ch}
+.pcard .meta{display:flex;justify-content:space-between;gap:16px;padding-top:16px;border-top:1px solid var(--line);margin-top:16px}
+.pcard h3{font-size:clamp(20px,2vw,28px);font-weight:800;font-stretch:110%;line-height:1.05}
+.pcard .cat{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:9px}
+.pcard p.desc{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:8px;max-width:52ch}
+.pcard .acts{display:flex;flex-direction:column;align-items:flex-end;gap:10px;white-space:nowrap;padding-top:4px}
+.pcard .open{font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.pcard:hover .open{color:var(--acc)}
+.pcard a.demo{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding:4px 0}
+.pcard a.demo:hover{color:var(--ink);border-color:var(--acc)}
+.live-index{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:clamp(24px,3vw,36px)}
+.live-index .li-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-right:4px}
+.live-index button{border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:12px;font-weight:650;color:#cfcbc2;transition:.25s;min-height:40px}
+.live-index button:hover,.live-index button:focus-visible{color:#0a0a0b;background:var(--ink);border-color:var(--ink)}
+.live-index button b{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:500;color:var(--acc);margin-right:7px}
+.live-index button:hover b,.live-index button:focus-visible b{color:#0a0a0b}
+.car-hint{margin-top:16px;color:var(--mut);font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:760px){
+ .pcard{flex-basis:76vw}
+ .pcard .meta{flex-direction:column;gap:12px}
+ .pcard .acts{flex-direction:row;align-items:center;gap:22px}
+ .car-arrows button{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pcard img{transition:none}.pcard:hover img{transform:none}
+ .car-prog i{transition:none}.filters button,.car-arrows button{transition:none}
+}
+/* sobre / contato */
+.about-sec{position:relative;overflow:hidden;isolation:isolate}
+.about-bg{position:absolute;top:0;right:0;width:min(60%,760px);height:min(92%,860px);z-index:-1;pointer-events:none}
+.about-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block;opacity:.85;filter:saturate(.92) contrast(1.04)}
+.about-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.72) 26%,rgba(10,10,11,.08) 62%,rgba(10,10,11,.30) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(10,10,11,0) 42%),linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 30%)}
+.about-sec .lead{color:#b7b2a7}
+.about-sec .stats{margin-top:clamp(190px,21vw,300px)}
+.about-sec .stats div{background:rgba(10,10,11,.52);backdrop-filter:blur(10px)}
+@media(max-width:860px){.about-sec .stats{margin-top:0}}
+.about-sec .profile{background:rgba(10,10,11,.42);backdrop-filter:blur(6px)}
+@media(max-width:860px){.about-bg{width:100%;height:min(72%,620px)}.about-bg img{object-position:62% 18%;opacity:.68}.about-bg::after{background:linear-gradient(90deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.45) 55%,rgba(10,10,11,.35) 100%),linear-gradient(0deg,var(--bg) 4%,rgba(10,10,11,0) 55%),linear-gradient(180deg,rgba(10,10,11,.5) 0%,rgba(10,10,11,0) 30%)}}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,6vw,100px)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);align-self:start}
+.stats div{background:var(--bg);padding:26px}
+.stats b{font-size:clamp(30px,4vw,52px);font-weight:820;display:block}
+.stats span{color:var(--mut);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.contact{text-align:left;padding-bottom:clamp(90px,13vw,170px)}
+.contact h2{max-width:16ch}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:44px;border:1px solid var(--ink);border-radius:999px;padding:18px 34px;font-size:12px;font-weight:750;letter-spacing:.2em;text-transform:uppercase;transition:.3s}
+.btn:hover{background:var(--ink);color:#0a0a0b}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#0a0a0b}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:30px clamp(18px,4vw,48px) 44px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+footer a{padding:8px 0}footer a:hover{color:var(--acc)}
+.quote{font-size:clamp(24px,3.6vw,44px);font-weight:800;font-stretch:112%;line-height:1.15;margin-top:clamp(44px,6vw,80px);max-width:24ch}
+.quote span{display:block;color:var(--acc);font-size:.52em;letter-spacing:.06em;text-transform:uppercase;margin-top:14px}
+.profile{display:grid;grid-template-columns:1.1fr 1fr auto;gap:clamp(24px,4vw,60px);align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) 0;margin-top:clamp(36px,5vw,64px)}
+.profile h3{font-size:clamp(26px,4vw,52px);font-weight:830;font-stretch:112%;line-height:1.05;overflow-wrap:anywhere}
+.profile .who{color:var(--mut);margin-top:10px;line-height:1.55}
+.profile ul{list-style:none;padding:0;color:#cfcbc2;line-height:1.9;font-size:15px}
+.profile .btn{margin-top:0;white-space:nowrap}
+@media(max-width:900px){.profile{grid-template-columns:1fr}.profile .btn{justify-self:start}}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.contact-meta{margin-top:34px;color:var(--mut);line-height:2;font-size:15px}
+.contact-meta a{color:var(--ink);border-bottom:1px solid var(--line)}
+.contact-meta a:hover{color:var(--acc)}
+/* modal */
+#modal{position:fixed;inset:0;z-index:80;display:none;background:rgba(5,5,6,.78);backdrop-filter:blur(10px);overflow-y:auto;padding:clamp(14px,4vw,48px)}
+#modal.open{display:block}
+.sheet{max-width:980px;margin:4vh auto;background:#101011;border:1px solid var(--line)}
+.sheet .ph{aspect-ratio:16/8;background:#161617;overflow:hidden;position:relative}
+.sheet .ph img,.sheet .ph video{width:100%;height:100%;object-fit:cover;display:block}
+.sheet .ph .type{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,7vw,76px);font-weight:850;font-stretch:116%;text-transform:uppercase;text-align:center;padding:30px;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.sheet .body{padding:clamp(24px,4.5vw,52px)}
+.sheet h3{font-size:clamp(30px,5vw,56px);font-weight:830;font-stretch:112%;text-transform:uppercase;line-height:1.02}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+@media(max-width:680px){.cols{grid-template-columns:1fr}}
+.cols h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase;margin-bottom:10px}
+.cols p{color:#cfcbc2;line-height:1.65;font-size:15px}
+#mclose{position:sticky;float:right;top:0;z-index:2;background:var(--ink);color:#0a0a0b;width:44px;height:44px;font-size:18px}
+.reveal{transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}.scrollhint i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#inicio">SANDERSON CARDOSO<small>DESIGNER · DESENV. DE APPS · IA</small></a>
+  <nav class="top">
+    <a class="hide" href="#projetos">PROJETOS</a>
+    <a class="hide" href="#sobre">SOBRE</a>
+    <a class="cta" href="#contato">VAMOS CRIAR UM PROJETO →</a>
+    <button id="menubtn" aria-label="Abrir menu">MENU</button>
+  </nav>
+</header>
+
+<div id="menu" role="dialog" aria-label="Menu">
+  <button class="close" id="menuclose">FECHAR ✕</button>
+  <a class="big" href="#inicio">Início</a>
+  <a class="big" href="#projetos">Projetos</a>
+  <a class="big" href="#projetos" data-filter-link="apps">Aplicações</a>
+  <a class="big" href="#sobre">Sobre</a>
+  <a class="big" href="#contato">Contato</a>
+</div>
+
+<!-- ============ HERO: TEXTO ABRE, IMAGENS SURGEM DAS LATERAIS ============ -->
+<div id="hero">
+  <div class="stage" id="inicio">
+    <div class="hero-glow" id="glow" aria-hidden="true"></div>
+    <div id="hero-cards" aria-label="Projetos em destaque surgindo das laterais">
+      <div class="hcard" data-hero="nobreza"><img src="assets/asset-97646fddf9.jpg" alt="Nobreza Semijoias"><span class="num">01</span><span class="cap">Nobreza Semijoias</span><span class="glabel"><b>Nobreza Semijoias</b><span>Landing Page · E-commerce</span></span></div>
+      <div class="hcard" data-hero="lagoa"><video src="assets/asset-80f83c35d6.bin" poster="assets/asset-840adc0731.jpg" muted loop playsinline preload="metadata" aria-label="Hotel Fazenda Da Lagoa"></video><span class="num">02</span><span class="cap">Hotel Fazenda Da Lagoa</span><span class="glabel"><b>Hotel Fazenda Da Lagoa</b><span>Landing Page · Hotelaria</span></span></div>
+      <div class="hcard" data-hero="mardmorros"><img src="assets/asset-83d09cea47.jpg" alt="Cervejaria Mar D'Morros"><span class="num">03</span><span class="cap">Cervejaria Mar D'Morros</span><span class="glabel"><b>Cervejaria Mar D'Morros</b><span>Landing Page · Experiência</span></span></div>
+      <div class="hcard" data-hero="julliana"><img src="assets/asset-b97c5cdfe0.jpg" alt="Julliana Cardoso"><span class="num">04</span><span class="cap">Julliana Cardoso</span><span class="glabel"><b>Julliana Cardoso</b><span>Landing Page · Imobiliário</span></span></div>
+      <div class="hcard" data-hero="alex"><img src="assets/asset-abdd7095b8.jpg" alt="Alex Menezes Imóveis"><span class="num">05</span><span class="cap">Alex Menezes Imóveis</span><span class="glabel"><b>Alex Menezes Imóveis</b><span>Landing Page · Imobiliário</span></span></div>
+      <div class="hcard" data-hero="mirante"><img src="assets/asset-e4ba898dae.jpg" alt="Hotel Mirante"><span class="num">06</span><span class="cap">Hotel Mirante</span><span class="glabel"><b>Hotel Mirante</b><span>Landing Page · Hotelaria</span></span></div>
+    </div>
+    <div class="headline" id="headline">
+      <h1><span class="l1" id="l1" style="display:block">Design que</span><span class="l2" id="l2" style="display:block">Move <em>ideias</em></span></h1>
+    </div>
+    <p class="sub" id="sub">Transformo IA em soluções reais — criatividade, tecnologia e inteligência artificial em experiências digitais.</p>
+    <div class="hud bl" id="hudl">Engenharia na lógica. Design na pele. Projetos e soluções digitais para negócios, marcas e cidades.
+      <div class="cats">DESIGN / TECNOLOGIA / IA / DESENVOLVIMENTO</div>
+    </div>
+    <div class="hud br" id="hudr">
+      <div class="scrollhint">ROLE PARA EXPLORAR <i></i></div>
+      <a href="#projetos">EXPLORAR PORTFÓLIO ↓</a>
+    </div>
+    <div class="progress" id="prog"></div>
+  </div>
+</div>
+<div id="tip"></div>
+
+<main id="projetos">
+  <!-- ============ PROJETOS: CARROSSEL ============ -->
+  <section class="blk projects">
+    <p class="kick reveal">Projetos</p>
+    <div class="proj-head">
+      <h2 class="big reveal">Todos os projetos, um a um</h2>
+      <p class="lead reveal" style="margin-top:0;max-width:46ch">Dos destaques da abertura aos sistemas em desenvolvimento — arraste, role ou use as setas. Clique em um cartão para abrir a apresentação completa.</p>
+    </div>
+    <nav class="live-index reveal" aria-label="Sites no ar — ir direto ao projeto no carrossel">
+      <span class="li-label">No ar agora · 9 sites</span>
+      <button type="button" data-goto="nobreza"><b>01</b>Nobreza Semijoias</button>
+      <button type="button" data-goto="lagoa"><b>02</b>Hotel Fazenda Da Lagoa</button>
+      <button type="button" data-goto="mardmorros"><b>03</b>Mar D'Morros</button>
+      <button type="button" data-goto="julliana"><b>04</b>Julliana Cardoso</button>
+      <button type="button" data-goto="alex"><b>05</b>Alex Menezes Imóveis</button>
+      <button type="button" data-goto="odonto"><b>06</b>OdontoCentro Sul</button>
+      <button type="button" data-goto="corpus"><b>07</b>Corpus Clean</button>
+      <button type="button" data-goto="cetaf"><b>08</b>CETAF MG</button>
+      <button type="button" data-goto="mirante"><b>09</b>Hotel Mirante</button>
+    </nav>
+    <div class="filters reveal" role="group" aria-label="Filtrar projetos por categoria">
+      <button type="button" data-filter="all" aria-pressed="true">Todos<sup>28</sup></button>
+      <button type="button" data-filter="web" aria-pressed="false">Web · Landing Pages<sup>10</sup></button>
+      <button type="button" data-filter="apps" aria-pressed="false">Aplicações e SaaS<sup>6</sup></button>
+      <button type="button" data-filter="design" aria-pressed="false">Design Gráfico<sup>3</sup></button>
+      <button type="button" data-filter="ia" aria-pressed="false">IA e Experimentos<sup>4</sup></button>
+      <button type="button" data-filter="motion" aria-pressed="false">Vídeos e Motion<sup>5</sup></button>
+    </div>
+    <div class="car-bar">
+      <span class="car-count" aria-live="polite"><b id="car-now">01</b> / <span id="car-total">28</span></span>
+      <span class="car-prog" aria-hidden="true"><i id="car-prog-fill"></i></span>
+      <span class="car-arrows">
+        <button type="button" id="car-prev" aria-label="Projeto anterior">←</button>
+        <button type="button" id="car-next" aria-label="Próximo projeto">→</button>
+      </span>
+    </div>
+    <div class="carousel" id="carousel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Carrossel de projetos"></div>
+    <p class="car-hint">Arraste ou role para o lado · ← → no teclado</p>
+  </section>
+
+  <!-- ============ SOBRE ============ -->
+  <section class="blk about-sec" id="sobre">
+    <div class="about-bg" aria-hidden="true"><img src="assets/asset-02be11a539.jpg" alt="" loading="lazy"></div>
+    <p class="kick reveal">Sobre</p>
+    <div class="about">
+      <div>
+        <h2 class="big reveal">Criatividade com propósito. Tecnologia com intenção.</h2>
+        <p class="lead reveal">Sou Sanderson Cardoso — designer e desenvolvedor de apps, com formação em Engenharia de Automação e IA aplicada. Trabalho na interseção entre design, tecnologia e inteligência artificial, desenvolvendo experiências digitais, aplicações e soluções visuais.</p>
+        <p class="lead reveal">Conteúdo, automação e projetos inteligentes para negócios, marcas e cidades: transformo IA em soluções reais, não em demonstração bonita.</p>
+        <p class="lead reveal">Meu trabalho combina pensamento criativo, conhecimento técnico e visão comercial para transformar problemas em produtos e experiências funcionais.</p>
+        <p class="lead reveal">Não se trata apenas de criar algo visualmente bonito. Trata-se de construir soluções que comuniquem, conectem e gerem valor.</p>
+        <a class="btn reveal" href="https://wa.me/5531991222846" target="_blank" rel="noopener">Vamos conversar →</a>
+      </div>
+      <div class="stats reveal">
+        <div><b>9</b><span>Experiências no ar</span></div>
+        <div><b>6</b><span>Áreas de atuação</span></div>
+        <div><b>MG</b><span>Base em Minas Gerais</span></div>
+        <div><b>305</b><span>Publicações no Instagram</span></div>
+      </div>
+    </div>
+    <p class="quote reveal">“Design não é sobre gosto. É sobre percepção.”<span>Engenharia na lógica. Design na pele.</span></p>
+    <div class="profile reveal">
+      <div>
+        <p class="kick">Instagram · 305 publicações</p>
+        <h3>@sanderson170610</h3>
+        <p class="who">Sanderson Cardoso | Designer e Desenv de Apps</p>
+      </div>
+      <ul>
+        <li>Eng. de Automação | IA aplicada</li>
+        <li>Transformo IA em soluções reais</li>
+        <li>Conteúdo • Automação • Projetos inteligentes</li>
+        <li>Negócios • Marcas • Cidades</li>
+      </ul>
+      <a class="btn" href="https://www.instagram.com/sanderson170610/" target="_blank" rel="noopener">Ver perfil ↗</a>
+    </div>
+  </section>
+
+  <!-- ============ CONTATO ============ -->
+  <section class="blk contact" id="contato">
+    <p class="kick reveal">Contato</p>
+    <h2 class="big reveal">Sua próxima ideia pode começar aqui.</h2>
+    <p class="lead reveal">Tem um projeto em mente? Vamos conversar sobre como transformar sua ideia em uma experiência digital.</p>
+    <div class="contact-links reveal">
+      <a class="btn solid" href="https://wa.me/5531991222846" target="_blank" rel="noopener">Iniciar uma conversa →</a>
+      <a class="btn" href="https://www.instagram.com/sanderson170610/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a class="btn" href="#projetos">Ver projetos</a>
+    </div>
+    <p class="contact-meta reveal">WhatsApp <a href="https://wa.me/5531991222846" target="_blank" rel="noopener">+55 31 99122-2846</a><br>
+    E-mail <a href="mailto:sandersoncardoso1980@gmail.com">sandersoncardoso1980@gmail.com</a><br>
+    Instagram <a href="https://www.instagram.com/sanderson170610/" target="_blank" rel="noopener">@sanderson170610</a></p>
+  </section>
+</main>
+
+<footer>
+  <span>© Sanderson Cardoso — Design · Tecnologia · IA</span>
+  <a href="https://www.instagram.com/sanderson170610/" target="_blank" rel="noopener">Instagram ↗</a>
+  <a href="https://wa.me/5531991222846" target="_blank" rel="noopener">WhatsApp ↗</a>
+  <a href="#inicio">Voltar ao topo ↑</a>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button id="mclose" aria-label="Fechar">✕</button>
+    <div class="ph" id="mph"></div>
+    <div class="body">
+      <p class="kick" id="mcat"></p>
+      <h3 id="mtitle"></h3>
+      <p class="lead" id="mdesc"></p>
+      <div class="cols">
+        <div><h4>Objetivo</h4><p id="mgoal"></p></div>
+        <div><h4>Solução</h4><p id="msol"></p></div>
+        <div><h4>Tecnologias</h4><p id="mtech"></p></div>
+        <div><h4>Status</h4><p id="mstatus"></p></div>
+      </div>
+      <a class="btn solid" id="mlink" href="#" target="_blank" rel="noopener" style="display:none">Visitar site ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= DADOS ================= */
+var P=[
+{id:'nobreza',name:'Nobreza Semijoias',cat:'Landing Page · E-commerce',img:'assets/asset-97646fddf9.jpg',url:'https://nobrezabh.vercel.app/#inicio',status:'No ar',desc:'Loja de semijoias no Castelo, Belo Horizonte, com filme cinematográfico controlado pelo scroll e catálogo com pedido direto pelo WhatsApp.',goal:'Transformar a vitrine digital da loja em uma experiência de luxo editorial, sem cara de grade de e-commerce.',sol:'Scrolltelling com sequência de quadros sincronizada ao texto, coleção editorial, catálogo em vidro fosco e efeito prismático vinho e dourado no rodapé.',tech:'HTML · CSS · JavaScript · WebGL · Vercel'},
+{id:'lagoa',name:'Hotel Fazenda Da Lagoa',cat:'Landing Page · Hotelaria',img:'assets/asset-840adc0731.jpg',video:'assets/asset-80f83c35d6.bin',url:'https://hoteldalagoa.vercel.app/#topo',status:'No ar',desc:'Hotel fazenda em Queluzito-MG apresentado como revista: lagoa espelhada, chalés, piscinas e comida mineira em capítulos editoriais com vídeo.',goal:'Vender a sensação de desacelerar antes de vender a diária — e levar a reserva para o WhatsApp.',sol:'Storytelling com vídeo da lagoa, imagens grandes sem moldura, paleta clara e entradas de texto no padrão de design editorial.',tech:'HTML · CSS · JavaScript · Vídeo · Vercel'},
+{id:'mardmorros',name:"Cervejaria Mar D'Morros",cat:'Landing Page · Experiência',img:'assets/asset-83d09cea47.jpg',url:'https://mardmorros.vercel.app/?v=2',status:'No ar',desc:'Cervejaria artesanal em Conselheiro Lafaiete-MG com pegada rock cultural, design streetwear retrô e scrolltelling quadro a quadro.',goal:'Traduzir a alma rock da casa em uma página que se comporta como um show: ritmo, peso e presença.',sol:'Vídeo convertido em 120 quadros avançando com o scroll, logo como marca d’água e fotografia exclusiva por seção.',tech:'HTML · CSS · JavaScript · Scrolltelling · Vercel'},
+{id:'julliana',name:'Julliana Cardoso',cat:'Landing Page · Imobiliário',img:'assets/asset-b97c5cdfe0.jpg',url:'https://jullianacardoso.vercel.app/',status:'No ar',desc:'Presença digital de corretora de imóveis de alto padrão no Vila da Serra e região, com atendimento personalizado.',goal:'Posicionar a corretora como referência em alto padrão e converter visitas em conversas qualificadas.',sol:'Página autoral com direção de arte sofisticada, imóveis em destaque e contato direto.',tech:'HTML · CSS · JavaScript · Vercel'},
+{id:'alex',name:'Alex Menezes Imóveis',cat:'Landing Page · Imobiliário',img:'assets/asset-abdd7095b8.jpg',url:'https://alex-menezes-im-veis.vercel.app/',status:'No ar',desc:'Curadoria e negociação estratégica de imóveis de alto padrão em Belo Horizonte e Nova Lima.',goal:'Comunicar exclusividade — “há endereços que mudam uma vida” — sem cair no clichê imobiliário.',sol:'Experiência editorial com fotografia grande, regiões atendidas e chamada direta para conversa.',tech:'HTML · CSS · JavaScript · Vercel'},
+{id:'mirante',name:'Hotel Mirante',cat:'Landing Page · Hotelaria',img:'assets/asset-e4ba898dae.jpg',url:'https://hotelmirante-three.vercel.app/',status:'No ar',desc:'Hotel 4 estrelas em São Brás do Suaçuí-MG: piscina de borda infinita diante da serra, café da manhã com quitandas da casa e 75 apartamentos.',goal:'Converter quem está de passagem na estrada em hóspede — “chegue cansado, acorde pronto para seguir”.',sol:'Página cinematográfica com prova social, estrutura do hotel e reserva direta pelo WhatsApp.',tech:'HTML · CSS · JavaScript · Vercel'},
+{id:'odonto',name:'OdontoCentro Sul',cat:'Landing Page · Saúde',img:'assets/asset-4912f3f3e0.jpg',url:'https://odontocentrosul.vercel.app/',status:'No ar',desc:'Odontologia clínica e estética em Lourdes, Belo Horizonte: implantes, Invisalign, clareamento e scanner intraoral iTero.',goal:'Apresentar tecnologia e cuidado em uma página que gera agendamento de avaliação pelo WhatsApp.',sol:'Direção visual limpa e premium, tratamentos organizados e chamada de agendamento sempre à mão.',tech:'HTML · CSS · JavaScript · Vercel'},
+{id:'corpus',name:'Corpus Clean',cat:'Landing Page · Estética',img:'assets/asset-ba66bf47eb.jpg',url:'https://corpunsclean.vercel.app/',status:'No ar',desc:'Centro avançado de depilação a laser e estética de alta tecnologia em Conselheiro Lafaiete-MG.',goal:'Transformar reputação — nota máxima nas avaliações — em agendamentos pelo WhatsApp.',sol:'Página de alta conversão com prova social em destaque, tratamentos e contato direto.',tech:'HTML · CSS · JavaScript · Vercel'},
+{id:'cetaf',name:'CETAF MG — Clube de Tiro',cat:'Landing Page · Esporte',img:'assets/asset-3e978ffde6.jpg',url:'https://cetafmg.vercel.app/',status:'No ar',desc:'Clube de tiro em Queluzito-MG: cursos de armamento e tiro, introdução ao tiro, curso IAT e aquisição de arma de fogo.',goal:'Apresentar cursos e estrutura com autoridade — campeão do Torneio Interclubes 2025 — e captar alunos.',sol:'Identidade forte, cursos organizados por nível e caminho curto até a matrícula.',tech:'HTML · CSS · JavaScript · Vercel'},
+/* experiências sem link confirmado */
+{id:'sorveteria',name:'Página para sorveteria com pedidos',cat:'Experiência Digital',status:'Trabalho realizado',desc:'Página premium para sorveteria, com apresentação cinematográfica, navegação baseada em scroll, pedidos e carrinho.',goal:'Fazer o produto ser desejado antes de ser lido: sabor em movimento.',sol:'Scrolltelling com o produto como protagonista, capítulos de sabor e fluxo de pedido com carrinho.',tech:'Direção de arte · Motion · Web'},
+/* aplicações */
+{id:'odontopro',name:'OdontoPRO',cat:'Aplicação · SaaS',status:'Em desenvolvimento',desc:'Plataforma de agendamento odontológico para clínicas organizarem agenda, pacientes e confirmações.',goal:'Reduzir faltas e o trabalho manual da recepção.',sol:'Agenda inteligente com confirmação automática e visão do dia da clínica.',tech:'Aplicação web · Banco de dados · Automação'},
+{id:'pykids',name:'PyKids',cat:'Aplicação · Educação',status:'Em desenvolvimento',desc:'Solução digital voltada à gestão e ao acompanhamento de alunos da rede pública.',goal:'Dar visibilidade ao percurso do aluno para escola e família.',sol:'Painel de acompanhamento com registros simples de usar no dia a dia escolar.',tech:'Aplicação web · Dados educacionais'},
+{id:'pricesearch',name:'PriceSearch',cat:'Aplicação · SaaS',status:'Em desenvolvimento',desc:'Plataforma de pesquisa e comparação de preços em negócios locais.',goal:'Ajudar o consumidor a encontrar o melhor preço perto de casa — e o comércio local a ser encontrado.',sol:'Busca comparativa com catálogo de negócios da região.',tech:'Aplicação web · Busca · Geolocalização'},
+{id:'cardapio',name:'Cardápio Digital',cat:'Aplicação · Alimentação',status:'Produto em divulgação',desc:'Cardápio digital para hamburguerias, lanchonetes e restaurantes: o cliente monta o pedido e envia pelo WhatsApp, sem comissão de marketplace.',goal:'Tirar o pedido da bagunça da conversa, colocar em um fluxo claro e eliminar a comissão dos marketplaces.',sol:'Cardápio navegável que monta o pedido e entrega pronto no WhatsApp da loja.',tech:'Web · WhatsApp · Automação'},
+{id:'marketplace',name:'Marketplace de Serviços',cat:'Aplicação · Plataforma',status:'Conceito',desc:'Plataforma de conexão entre prestadores de serviços e clientes.',goal:'Aproximar quem precisa de um serviço de quem sabe fazer — com confiança dos dois lados.',sol:'Perfis, busca por categoria e reputação como base da contratação.',tech:'Aplicação web · Plataforma'},
+/* design gráfico */
+/* IA */
+{id:'promptstudio',name:'Prompt Studio',cat:'IA · Ferramenta',status:'Em desenvolvimento',desc:'Ferramenta e galeria de criação com inteligência artificial.',goal:'Organizar prompts, referências e resultados em um estúdio de criação reutilizável.',sol:'Galeria viva de criações com os prompts que as geraram.',tech:'IA generativa · Aplicação web'},
+{id:'iabiblica',name:'IA Bíblica',cat:'IA · Conceito',status:'Conceito',desc:'Conceito de ferramenta de apoio ao estudo e à preparação de conteúdos bíblicos.',goal:'Ajudar quem estuda e ensina a organizar referências, temas e roteiros.',sol:'Assistente de estudo com busca temática e estrutura de conteúdo.',tech:'IA · Estudo e conteúdo'},
+{id:'campanhas',name:'Campanhas com IA',cat:'IA · Publicidade',status:'Trabalhos realizados',desc:'Campanhas de joias, moda e produtos produzidas com inteligência artificial sob direção de arte.',goal:'Produzir imagem comercial de alto padrão sem os custos de uma grande produção fotográfica.',sol:'Geração dirigida, seleção criteriosa e acabamento de designer.',tech:'IA generativa · Direção de arte'},
+/* motion */
+{id:'filmenobreza',name:'Filme em Scroll — Nobreza',cat:'Motion · Scrolltelling',img:'assets/asset-97646fddf9.jpg',url:'https://nobrezabh.vercel.app/#inicio',status:'No ar',desc:'Sequência de quadros sincronizada à rolagem: brincos, colares e a coleção se revelam conforme o visitante desce a página.',goal:'Fazer a página ser assistida como um filme — e comprada como uma loja.',sol:'Quadros pré-carregados, texto em capítulos e sincronização precisa com o scroll.',tech:'JavaScript · Canvas · Direção de arte'},
+{id:'scrollmar',name:"Scrolltelling — Mar D'Morros",cat:'Motion · Scrolltelling',img:'assets/asset-83d09cea47.jpg',url:'https://mardmorros.vercel.app/?v=2',status:'No ar',desc:'O vídeo da cervejaria convertido em 120 quadros que avançam e voltam com o gesto de rolar.',goal:'Dar ritmo de show à navegação.',sol:'Extração de quadros e reprodução controlada pelo scroll, reversível.',tech:'JavaScript · Vídeo · Motion'},
+{id:'videolagoa',name:'Vídeo — Hotel Fazenda Da Lagoa',cat:'Motion · Vídeo',img:'assets/asset-840adc0731.jpg',video:'assets/asset-80f83c35d6.bin',url:'https://hoteldalagoa.vercel.app/#topo',status:'No ar',desc:'Filme da lagoa espelhada abrindo a experiência do hotel fazenda.',goal:'Desacelerar o visitante nos primeiros segundos.',sol:'Vídeo em tela cheia com texto editorial sobreposto.',tech:'Vídeo · Direção de arte'},
+{id:'videosads',name:'Vídeos Publicitários',cat:'Motion · Publicidade',status:'Trabalhos realizados',desc:'Vídeos publicitários cinematográficos e animações de produtos para campanhas.',goal:'Parar o dedo e contar a oferta em segundos.',sol:'Roteiro curto, imagem cinematográfica e produto como herói.',tech:'Motion design · IA · Edição'},
+{id:'laf360',name:'LAF360',cat:'Aplicação · Comércio Local',status:'Em desenvolvimento',desc:'Shopping digital de Conselheiro Lafaiete: lojas, promoções e serviços num só lugar, com vitrine para lojistas e selo VIP. Em breve.',goal:'Dar ao comércio da cidade uma vitrine digital única, onde o morador encontra tudo sem sair do bairro — nem da tela.',sol:'Plataforma de descoberta local com lojas, ofertas e serviços, e destaque VIP para lojistas parceiros.',tech:'Aplicação web · Comércio local · IA aplicada'},
+{id:'lisboa',name:'Lisboa — City Branding',cat:'Branding de Destino',status:'Conceito',desc:'City branding conceitual de Lisboa: identidade de destino pensada para a cidade ser lembrada, fotografada e desejada.',goal:'Traduzir o espírito de uma cidade em um sistema visual reconhecível em qualquer ponto de contato.',sol:'Conceito de marca de destino com linguagem gráfica, cores e aplicações urbanas.',tech:'Branding · Direção de arte · Conceito'},
+{id:'festacolheita',name:'Festa da Colheita',cat:'Design Gráfico · Evento',status:'Trabalho realizado',desc:'Flyers da Festa da Colheita de Entre Rios de Minas em versões street, retrô e divertida — a mesma festa, três energias.',goal:'Falar com públicos diferentes do mesmo evento sem perder a identidade da festa.',sol:'Sistema de flyers com três linguagens visuais sobre a mesma base de informação.',tech:'Design gráfico · Impresso · Social media'},
+{id:'pacotes',name:'Pacotes de Imagens Publicitárias',cat:'Publicidade · Empresas',status:'Trabalhos realizados',desc:'Pacotes de imagens publicitárias para empresas: criativos prontos para campanha, feed e anúncio, produzidos com direção de arte e IA.',goal:'Dar a pequenas e médias empresas imagem de campanha grande, com ritmo de produção que acompanha o calendário comercial.',sol:'Séries de criativos por tema e data comercial, com identidade consistente da marca.',tech:'IA generativa · Direção de arte · Publicidade'},
+{id:'automotivas',name:'Campanhas Automotivas com IA',cat:'IA · Publicidade',status:'Trabalhos realizados',desc:'Campanhas automotivas produzidas com inteligência artificial — carros em cena cinematográfica e universos de transformers. Marcas citadas apenas como referência visual.',goal:'Explorar o imaginário automotivo em imagem de alto impacto, sem depender de produção fotográfica tradicional.',sol:'Geração dirigida por IA, seleção e acabamento de designer em cada peça.',tech:'IA generativa · Direção de arte'},
+{id:'videosmarcas',name:'Vídeos Criativos para Marcas',cat:'Motion · Marcas',status:'Trabalhos realizados',desc:'Vídeos criativos para marcas, feitos para parar o dedo e contar a oferta em poucos segundos.',goal:'Transformar produto e serviço em movimento que vende — no feed, no anúncio e na tela da loja.',sol:'Roteiro curto, imagem cinematográfica e ritmo pensado para rede social.',tech:'Motion design · IA · Edição'}
+];
+var byId={};P.forEach(function(p){byId[p.id]=p});
+
+/* ================= RENDER DAS SEÇÕES ================= */
+/* ================= CARROSSEL DE PROJETOS ================= */
+/* Todos os projetos entram, começando pelos 9 sites no ar (inclui os 6 da abertura). */
+var ORDER=['nobreza','lagoa','mardmorros','julliana','alex','odonto','corpus','cetaf','mirante','sorveteria',
+ 'laf360','odontopro','pykids','pricesearch','cardapio','marketplace',
+ 'festacolheita','lisboa','pacotes',
+ 'promptstudio','iabiblica','automotivas','campanhas',
+ 'filmenobreza','scrollmar','videolagoa','videosmarcas','videosads'];
+var GROUP={nobreza:'web',lagoa:'web',mardmorros:'web',julliana:'web',alex:'web',mirante:'web',odonto:'web',corpus:'web',cetaf:'web',sorveteria:'web',
+ laf360:'apps',odontopro:'apps',pykids:'apps',pricesearch:'apps',cardapio:'apps',marketplace:'apps',
+ festacolheita:'design',lisboa:'design',pacotes:'design',
+ promptstudio:'ia',iabiblica:'ia',automotivas:'ia',campanhas:'ia',
+ filmenobreza:'motion',scrollmar:'motion',videolagoa:'motion',videosmarcas:'motion',videosads:'motion'};
+function pad(n){return String(n).padStart(2,'0')}
+function pcardHTML(p,i){
+ var visual=p.img
+  ?'<img src="'+p.img+'" alt="'+p.name+'" '+(i<9?'':'loading="lazy" ')+'draggable="false">'
+  :'<span class="ptype"><span class="mono">'+p.cat+'</span><span class="word">'+p.name+'</span></span>';
+ return '<article class="pcard" tabindex="0" role="button" aria-label="Abrir apresentação de '+p.name+'" data-open="'+p.id+'" data-group="'+GROUP[p.id]+'">'
+  +'<span class="ph" style="display:block">'+visual
+  +'<span class="num">'+pad(i+1)+'</span>'
+  +'<span class="badge'+(p.status==='No ar'?' live':'')+'">'+p.status+'</span></span>'
+  +'<span class="meta" style="display:flex"><span><span class="cat" style="display:block">'+p.cat+'</span>'
+  +'<h3>'+p.name+'</h3><p class="desc">'+p.desc+'</p></span>'
+  +'<span class="acts"><span class="open">Ver apresentação →</span>'
+  +(p.url?'<a class="demo" href="'+p.url+'" target="_blank" rel="noopener">Visitar site ↗</a>':'')
+  +'</span></span></article>';
+}
+var carousel=document.getElementById('carousel');
+carousel.innerHTML=ORDER.map(function(id,i){return pcardHTML(byId[id],i)}).join('');
+var cards=Array.prototype.slice.call(carousel.querySelectorAll('.pcard'));
+var carNow=document.getElementById('car-now'),carTotal=document.getElementById('car-total'),
+    carFill=document.getElementById('car-prog-fill'),
+    carPrev=document.getElementById('car-prev'),carNext=document.getElementById('car-next');
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function visibleCards(){return cards.filter(function(c){return !c.hidden})}
+function step(){var v=visibleCards();if(!v.length)return carousel.clientWidth;
+ var gap=parseFloat(getComputedStyle(carousel).columnGap)||24;return v[0].offsetWidth+gap}
+function carUpdate(){
+ var v=visibleCards();if(!v.length)return;
+ var padL=parseFloat(getComputedStyle(carousel).paddingLeft)||0;
+ var idx=0,best=1e9;
+ v.forEach(function(c,i){var d=Math.abs(c.offsetLeft-padL-carousel.scrollLeft);if(d<best){best=d;idx=i}});
+ carNow.textContent=pad(idx+1);carTotal.textContent=pad(v.length);
+ var max=carousel.scrollWidth-carousel.clientWidth;
+ carFill.style.width=(max>4?Math.max(4,carousel.scrollLeft/max*100):100)+'%';
+ carPrev.disabled=carousel.scrollLeft<=4;
+ carNext.disabled=carousel.scrollLeft>=max-4;
+}
+function carGo(dir){carousel.scrollBy({left:dir*step(),behavior:reduced?'auto':'smooth'})}
+carPrev.onclick=function(){carGo(-1)};
+carNext.onclick=function(){carGo(1)};
+var carTick=false;
+carousel.addEventListener('scroll',function(){if(carTick)return;carTick=true;
+ requestAnimationFrame(function(){carTick=false;carUpdate()})},{passive:true});
+window.addEventListener('resize',carUpdate);
+carousel.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'){e.preventDefault();carGo(1)}
+ else if(e.key==='ArrowLeft'){e.preventDefault();carGo(-1)}
+ else if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pcard')){
+  e.preventDefault();openModal(e.target.getAttribute('data-open'))}
+});
+/* arrastar com o mouse (toque usa a rolagem nativa com snap) */
+var drag=null,suppressClick=false;
+carousel.addEventListener('pointerdown',function(e){
+ if(e.pointerType!=='mouse'||e.button!==0)return;
+ drag={x:e.clientX,left:carousel.scrollLeft,moved:false};
+});
+carousel.addEventListener('pointermove',function(e){
+ if(!drag)return;var dx=e.clientX-drag.x;
+ if(Math.abs(dx)>6&&!drag.moved){drag.moved=true;carousel.classList.add('dragging')}
+ if(drag.moved)carousel.scrollLeft=drag.left-dx;
+});
+function endDrag(){if(drag&&drag.moved){suppressClick=true;
+ setTimeout(function(){suppressClick=false},80)}
+ drag=null;carousel.classList.remove('dragging');carUpdate()}
+carousel.addEventListener('pointerup',endDrag);
+carousel.addEventListener('pointercancel',endDrag);
+/* filtros por categoria */
+function setFilter(f){
+ document.querySelectorAll('[data-filter]').forEach(function(b){
+  b.setAttribute('aria-pressed',b.getAttribute('data-filter')===f?'true':'false')});
+ cards.forEach(function(c){c.hidden=f!=='all'&&c.getAttribute('data-group')!==f});
+ carousel.scrollTo({left:0,behavior:'auto'});carUpdate();
+}
+document.querySelectorAll('[data-filter]').forEach(function(b){
+ b.onclick=function(){setFilter(b.getAttribute('data-filter'))}});
+document.querySelectorAll('[data-filter-link]').forEach(function(a){
+ a.addEventListener('click',function(){setFilter(a.getAttribute('data-filter-link'))})});
+document.querySelectorAll('[data-goto]').forEach(function(b){
+ b.onclick=function(){
+  setFilter('all');
+  var c=carousel.querySelector('[data-open="'+b.getAttribute('data-goto')+'"]');
+  if(!c)return;
+  var padL=parseFloat(getComputedStyle(carousel).paddingLeft)||0;
+  carousel.scrollTo({left:Math.max(0,c.offsetLeft-padL),behavior:reduced?'auto':'smooth'});
+  c.focus({preventScroll:true});
+ }});
+carUpdate();
+
+/* ================= MODAL ================= */
+var modal=document.getElementById('modal');
+function openModal(id){var p=byId[id];if(!p)return;
+ document.getElementById('mcat').textContent=p.cat+' · '+p.status;
+ document.getElementById('mtitle').textContent=p.name;
+ document.getElementById('mdesc').textContent=p.desc;
+ document.getElementById('mgoal').textContent=p.goal;
+ document.getElementById('msol').textContent=p.sol;
+ document.getElementById('mtech').textContent=p.tech;
+ document.getElementById('mstatus').textContent=p.status+(p.url?' — demonstração pública disponível.':' — apresentação sob consulta.');
+ var ph=document.getElementById('mph');
+ if(p.video)ph.innerHTML='<video src="'+p.video+'" poster="'+p.img+'" autoplay muted loop playsinline></video>';
+ else if(p.img)ph.innerHTML='<img src="'+p.img+'" alt="'+p.name+'">';
+ else ph.innerHTML='<div class="type">'+p.name+'</div>';
+ var lk=document.getElementById('mlink');
+ if(p.url){lk.style.display='inline-flex';lk.href=p.url}else lk.style.display='none';
+ modal.classList.add('open');modal.scrollTop=0;document.body.style.overflow='hidden';}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';document.getElementById('mph').innerHTML=''}
+document.addEventListener('click',function(e){if(suppressClick)return;if(e.target.closest('a'))return;var b=e.target.closest('[data-open]');if(b)openModal(b.getAttribute('data-open'))});
+document.getElementById('mclose').onclick=closeModal;
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();menu.classList.remove('open')}});
+
+/* menu */
+var menu=document.getElementById('menu');
+document.getElementById('menubtn').onclick=function(){menu.classList.add('open')};
+document.getElementById('menuclose').onclick=function(){menu.classList.remove('open')};
+menu.querySelectorAll('a').forEach(function(a){a.onclick=function(){menu.classList.remove('open')}});
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+</script>
+<script>
+/* ================= HERO: texto abre, imagens surgem das laterais =================
+   Autossuficiente e a prova de falha:
+   - os 6 cartoes nascem totalmente fora da visao nas laterais e surgem
+     assim que o scroll comeca, sincronizados com a abertura do texto;
+     voltar ao topo esconde todos de novo (reversivel);
+   - nenhuma biblioteca, nenhuma imagem embutida: assets locais;
+   - progresso lido a cada frame da posicao real do trilho (funciona com
+     window ou qualquer conteiner rolavel do iframe) + listeners de scroll;
+   - nao depende dos dados do carrossel: clique usa o modal se existir. */
+(function(){
+ var hero=document.getElementById('hero');if(!hero)return;
+ var stage=hero.querySelector('.stage'),wrap=document.getElementById('hero-cards');
+ var els=Array.prototype.slice.call(wrap.querySelectorAll('.hcard'));
+ if(!els.length)return;
+ document.documentElement.classList.add('hero-live');
+ function sm(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+ function lerp(a,b,t){return a+(b-a)*t}
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ els.forEach(function(d){
+   d._name=(d.querySelector('.cap')||{}).textContent||'';
+   d._num=d.querySelector('.num');d._cap=d.querySelector('.cap');
+   d._label=d.querySelector('.glabel');d._video=d.querySelector('video');
+   d._active=false;d.tabIndex=-1;d.setAttribute('aria-hidden','true');
+   var id=d.getAttribute('data-hero');
+   function open(){if(typeof openModal==='function')openModal(id);
+     else{var t=document.getElementById('projetos');if(t)t.scrollIntoView();}}
+   d.addEventListener('click',open);
+   d.addEventListener('keydown',function(e){
+     if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
+ var W=0,H=0,mobile=false,cardW=0,grid=[],collage=[];
+ function layout(){
+   W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;mobile=W<760;
+   var cols=mobile?2:3,rows=Math.ceil(els.length/cols);
+   var margin=mobile?18:48,gap=mobile?14:24,labelH=48,rowGap=labelH+(mobile?12:18);
+   cardW=Math.min((W-margin*2-gap*(cols-1))/cols,480);
+   var maxCardH=(H-150-(rows-1)*rowGap-labelH)/rows;
+   cardW=Math.max(120,Math.min(cardW,maxCardH/0.625));
+   var cardH=cardW*0.625;
+   var totalW=cols*cardW+(cols-1)*gap,totalH=rows*cardH+(rows-1)*rowGap+labelH;
+   var startX=(W-totalW)/2,startY=(H-totalH)/2+16;
+   grid=[];collage=[];
+   els.forEach(function(d,i){
+     d.style.width=cardW+'px';
+     var col=i%cols,row=Math.floor(i/cols);
+     var gx=startX+col*(cardW+gap)+cardW/2-W/2;
+     var gy=startY+row*(cardH+rowGap)+cardH/2-H/2;
+     grid.push({x:gx,y:gy});
+     collage.push({x:gx*(mobile?1.04:1.08),y:gy*1.06+(i%2?10:-10),
+       rz:(i%2?1:-1)*(mobile?1.6:2.6),sc:mobile?1.04:1.10});
+   });
+ }
+ layout();addEventListener('resize',layout);
+ var l1=document.getElementById('l1'),l2=document.getElementById('l2'),sub=document.getElementById('sub'),
+     hudl=document.getElementById('hudl'),hudr=document.getElementById('hudr'),
+     progEl=document.getElementById('prog'),headline=document.getElementById('headline'),
+     glow=document.getElementById('glow');
+ if(reduced){hero.style.height='100svh';}
+ var prog=null,dirty=true;
+ addEventListener('scroll',function(){dirty=true},{passive:true});
+ document.addEventListener('scroll',function(){dirty=true},{passive:true,capture:true});
+ function frame(){
+   requestAnimationFrame(frame);
+   var r=hero.getBoundingClientRect();
+   var denom=Math.max(1,hero.offsetHeight-stage.clientHeight);
+   var target=reduced?1:Math.min(1,Math.max(0,-r.top/denom));
+   if(prog===null||Math.abs(target-prog)>0.5)prog=target;
+   prog+=(target-prog)*.14;
+   if(Math.abs(target-prog)<0.0004)prog=target;
+   var p=prog;
+   var open=sm(0,.30,p),fadeText=1-sm(.20,.44,p);
+   l1.style.transform='translateX(calc(-3vw - '+(open*44)+'vw)) translateY('+(-open*7)+'vh)';
+   l2.style.transform='translateX(calc(3vw + '+(open*44)+'vw)) translateY('+(open*7)+'vh)';
+   headline.style.opacity=fadeText;
+   sub.style.opacity=1-sm(.02,.18,p);
+   sub.style.transform='translateX(-50%) translateY('+(p*26)+'px)';
+   hudl.style.opacity=1-sm(.02,.20,p);
+   hudr.style.opacity=1-sm(.45,.72,p);
+   glow.style.opacity=.25+.75*open;
+   progEl.style.width=(p*100)+'%';
+   var settle=sm(.60,.92,p);
+   var heroVisible=r.bottom>0&&r.top<innerHeight;
+   els.forEach(function(d,i){
+     var side=i%2?1:-1;
+     var et=Math.min(1,Math.max(0,(p-i*.025)/.40));
+     var e=.5*et+.5*(et*et*(3-2*et));       /* surge logo no 1o scroll */
+     var s=sm(0,1,Math.min(1,Math.max(0,settle*1.35-i*.06)));
+     var c=collage[i],g=grid[i];
+     var startX=side*(W/2+cardW*.52+10);        /* totalmente fora da visao (largura projetada em perspectiva) */
+     var startY=c.y+(side>0?44:-44);
+     var x=lerp(startX,c.x,e);
+     var y=lerp(startY,c.y,e)-Math.sin(e*Math.PI)*(mobile?16:32);
+     var ry=lerp(-side*42,side*6,e)*(1-s);
+     var rz=lerp(side*5,c.rz,e)*(1-s);
+     var sc=lerp(lerp(.84,c.sc,e),1,s);
+     x=lerp(x,g.x,s);y=lerp(y,g.y,s);
+     d.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) rotateY('+ry+'deg) rotateZ('+rz+'deg) scale('+sc+')';
+     d.style.opacity=1;
+     d.style.zIndex=10+i;
+     var active=e>.45;
+     if(d._active!==active){d._active=active;
+       if(active){d.setAttribute('role','button');d.setAttribute('aria-label','Abrir '+d._name);
+         d.removeAttribute('aria-hidden');}
+       else{d.removeAttribute('role');d.setAttribute('aria-hidden','true');}}
+     d.style.pointerEvents=active?'auto':'none';
+     var ti=s>.8?0:-1;if(d.tabIndex!==ti)d.tabIndex=ti;
+     if(d._cap)d._cap.style.opacity=1-s;
+     if(d._num)d._num.style.opacity=1-s;
+     if(d._label)d._label.style.opacity=sm(.55,1,s);
+     if(d._video){var vis=heroVisible&&e>.08;
+       if(vis&&d._video.paused){var pr=d._video.play();if(pr&&pr.catch)pr.catch(function(){});}
+       if(!vis&&!d._video.paused)d._video.pause();}
+   });
+ }
+ frame();
+})();
+</script>
+</body>
+</html>
