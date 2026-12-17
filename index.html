@@ -178,17 +178,33 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
  .pcard img{transition:none}.pcard:hover img{transform:none}
  .car-prog i{transition:none}.filters button,.car-arrows button{transition:none}
 }
-/* sobre / contato */
-.about-sec{position:relative;overflow:hidden;isolation:isolate}
-.about-bg{position:absolute;top:0;right:0;width:min(60%,760px);height:min(92%,860px);z-index:-1;pointer-events:none}
-.about-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block;opacity:.85;filter:saturate(.92) contrast(1.04)}
-.about-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.72) 26%,rgba(10,10,11,.08) 62%,rgba(10,10,11,.30) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(10,10,11,0) 42%),linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 30%)}
+/* sobre / contato — foto de corpo inteiro grande na lateral direita,
+   do Sobre ate o fim da pagina (sticky acompanhando a rolagem),
+   sangrando pela borda direita: ombro/braco e parte do tronco
+   fora da visao da tela (recorte do .finale + overflow do stick) */
+.finale{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,30vw,480px);align-items:stretch;border-top:1px solid var(--line);overflow:clip}
+.finale-main{min-width:0;position:relative;z-index:1}
+.finale-main section.blk{border-top:0}
+.finale-main section.blk+section.blk{border-top:1px solid var(--line)}
+.finale h2.big{font-size:clamp(34px,4.6vw,68px)}
+.finale-photo{position:relative;z-index:0}
+.finale-photo .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.finale-photo .glow{position:absolute;inset:0;background:radial-gradient(72% 54% at 74% 40%,rgba(201,164,92,.17),rgba(201,164,92,0) 72%)}
+.finale-photo .veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,0) 30%)}
+.finale-photo img{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);width:auto;max-width:none;display:block;filter:drop-shadow(-34px 26px 44px rgba(0,0,0,.62));-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);opacity:1;transform:none}
 .about-sec .lead{color:#b7b2a7}
-.about-sec .stats{margin-top:clamp(190px,21vw,300px)}
 .about-sec .stats div{background:rgba(10,10,11,.52);backdrop-filter:blur(10px)}
-@media(max-width:860px){.about-sec .stats{margin-top:0}}
 .about-sec .profile{background:rgba(10,10,11,.42);backdrop-filter:blur(6px)}
-@media(max-width:860px){.about-bg{width:100%;height:min(72%,620px)}.about-bg img{object-position:62% 18%;opacity:.68}.about-bg::after{background:linear-gradient(90deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.45) 55%,rgba(10,10,11,.35) 100%),linear-gradient(0deg,var(--bg) 4%,rgba(10,10,11,0) 55%),linear-gradient(180deg,rgba(10,10,11,.5) 0%,rgba(10,10,11,0) 30%)}}
+@media(max-width:1180px){.finale .profile{grid-template-columns:1fr}.finale .profile .btn{justify-self:start}}
+@media(max-width:860px){
+ .finale{grid-template-columns:1fr}
+ .finale-photo{position:absolute;top:0;right:0;width:78vw;height:min(660px,88svh);pointer-events:none}
+ .finale-photo .stick{position:relative;height:100%}
+ .finale-photo img{right:-16%;height:100%;opacity:.46;transform:none}
+ .finale-photo .veil{background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.55) 42%,rgba(10,10,11,.12) 78%),linear-gradient(0deg,var(--bg) 2%,rgba(10,10,11,0) 46%),linear-gradient(180deg,rgba(10,10,11,.45) 0%,rgba(10,10,11,0) 26%)}
+ .about-sec .lead,.contact .lead{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+}
+@media(prefers-reduced-motion:reduce){.finale-photo img{opacity:1;transform:none}@media(max-width:860px){.finale-photo img{opacity:.46}}}
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,6vw,100px)}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);align-self:start}
@@ -206,7 +222,7 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
 .quote{font-size:clamp(24px,3.6vw,44px);font-weight:800;font-stretch:112%;line-height:1.15;margin-top:clamp(44px,6vw,80px);max-width:24ch}
 .quote span{display:block;color:var(--acc);font-size:.52em;letter-spacing:.06em;text-transform:uppercase;margin-top:14px}
 .profile{display:grid;grid-template-columns:1.1fr 1fr auto;gap:clamp(24px,4vw,60px);align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) 0;margin-top:clamp(36px,5vw,64px)}
-.profile h3{font-size:clamp(26px,4vw,52px);font-weight:830;font-stretch:112%;line-height:1.05;overflow-wrap:anywhere}
+.profile h3{font-size:clamp(20px,2.2vw,34px);font-weight:830;font-stretch:112%;line-height:1.05;white-space:nowrap}
 .profile .who{color:var(--mut);margin-top:10px;line-height:1.55}
 .profile ul{list-style:none;padding:0;color:#cfcbc2;line-height:1.9;font-size:15px}
 .profile .btn{margin-top:0;white-space:nowrap}
@@ -322,10 +338,13 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
     <div class="carousel" id="carousel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Carrossel de projetos"></div>
     <p class="car-hint">Arraste ou role para o lado · ← → no teclado</p>
   </section>
+</main>
 
+<!-- ============ SOBRE → CONTATO → RODAPE: foto grande na lateral direita ============ -->
+<div class="finale" id="finale">
+ <div class="finale-main">
   <!-- ============ SOBRE ============ -->
   <section class="blk about-sec" id="sobre">
-    <div class="about-bg" aria-hidden="true"><img src="assets/asset-02be11a539.jpg" alt="" loading="lazy"></div>
     <p class="kick reveal">Sobre</p>
     <div class="about">
       <div>
@@ -374,14 +393,22 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
     E-mail <a href="mailto:sandersoncardoso1980@gmail.com">sandersoncardoso1980@gmail.com</a><br>
     Instagram <a href="https://www.instagram.com/sanderson170610/" target="_blank" rel="noopener">@sanderson170610</a></p>
   </section>
-</main>
 
-<footer>
-  <span>© Sanderson Cardoso — Design · Tecnologia · IA</span>
-  <a href="https://www.instagram.com/sanderson170610/" target="_blank" rel="noopener">Instagram ↗</a>
-  <a href="https://wa.me/5531991222846" target="_blank" rel="noopener">WhatsApp ↗</a>
-  <a href="#inicio">Voltar ao topo ↑</a>
-</footer>
+  <footer>
+    <span>© Sanderson Cardoso — Design · Tecnologia · IA</span>
+    <a href="https://www.instagram.com/sanderson170610/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://wa.me/5531991222846" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </footer>
+ </div>
+ <aside class="finale-photo">
+  <div class="stick">
+    <div class="glow" aria-hidden="true"></div>
+    <img id="finale-img" src="assets/asset-b0f3cb639d.png" alt="Sanderson Cardoso de corpo inteiro, de braços cruzados, camisa azul-marinho e calça clara">
+    <div class="veil" aria-hidden="true"></div>
+  </div>
+ </aside>
+</div>
 
 <!-- ============ MODAL ============ -->
 <div id="modal" role="dialog" aria-modal="true">
@@ -692,6 +719,34 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
    });
  }
  frame();
+})();
+</script>
+<script>
+/* Foto de corpo inteiro (Sobre -> fim da pagina): visivel sempre, com
+   parallax leve durante a rolagem do trecho final. Isolado do
+   hero/carrossel; sem movimento se o visitante prefere reducao. */
+(function(){
+ try{
+  var finale=document.getElementById('finale');if(!finale)return;
+  var img=document.getElementById('finale-img');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* A foto e visivel sempre; so o parallax abaixo e opcional. */
+  if(reduced||!img)return;
+  var ticking=false;
+  function parallax(){
+   ticking=false;
+   if(window.innerWidth<=860){img.style.translate='';return;}
+   var r=finale.getBoundingClientRect();
+   var total=Math.max(1,r.height-window.innerHeight);
+   var p=Math.min(1,Math.max(0,-r.top/total));
+   img.style.translate='0 '+((p-.5)*-16).toFixed(1)+'px';
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(parallax);}}
+  addEventListener('scroll',onScroll,{passive:true});
+  document.addEventListener('scroll',onScroll,{passive:true,capture:true});
+  addEventListener('resize',onScroll);
+  parallax();
+ }catch(err){}
 })();
 </script>
 </body>
