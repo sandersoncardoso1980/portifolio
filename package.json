@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "Portfólio interativo: design, tecnologia e IA. Abertura com texto que se abre no scroll e imagens surgindo das laterais, carrossel de projetos e contato pelo WhatsApp.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sandersoncardoso1980/portifolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sandersoncardoso1980/portifolio/issues"
+  },
+  "homepage": "https://github.com/sandersoncardoso1980/portifolio#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
