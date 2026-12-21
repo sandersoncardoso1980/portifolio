@@ -204,10 +204,18 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
    fotografica suave, sem faixas nem animacao — luz quente direcional
    do alto/direita, sombra fria discreta do lado oposto, mascarada
    pelo alfa do recorte para existir so sobre o corpo. */
-.finale-photo .photo-wrap{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);aspect-ratio:319/1052;-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%)}
+.finale-photo .photo-wrap{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);aspect-ratio:560/1092;-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%)}
 .finale-photo .photo-wrap img{position:relative;right:auto;bottom:auto;height:100%;width:100%;-webkit-mask-image:none;mask-image:none;filter:brightness(1.04) contrast(1.06) saturate(1.05) drop-shadow(-34px 26px 44px rgba(0,0,0,.62)) drop-shadow(0 16px 22px rgba(0,0,0,.5))}
-.finale-photo .photo-grade{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:url(assets-novos-20261221/sanderson-barba.png);mask-image:url(assets-novos-20261221/sanderson-barba.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background:radial-gradient(90% 62% at 82% 18%,rgba(255,214,160,.34),rgba(255,214,160,0) 62%),linear-gradient(255deg,rgba(255,205,150,.16),rgba(255,205,150,0) 46%),linear-gradient(75deg,rgba(38,48,74,.30),rgba(38,48,74,0) 52%),linear-gradient(0deg,rgba(10,10,14,.26),rgba(10,10,14,0) 30%);mix-blend-mode:soft-light}
-@media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}.finale-photo .photo-grade{opacity:.7}}
+/* Filme do Sanderson (luz de persiana) em canvas, scrub pelo scroll:
+   fundo preto funde com a secao via screen + mascara suave nas bordas */
+.finale-photo .photo-wrap canvas,.finale-photo .photo-wrap img.filme-poster{position:absolute;inset:0;height:100%;width:100%;display:block;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 88%,transparent 100%),linear-gradient(180deg,#000 86%,transparent 99.5%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 88%,transparent 100%),linear-gradient(180deg,#000 86%,transparent 99.5%);mask-composite:intersect}
+.finale-photo .photo-wrap canvas{opacity:0;transition:opacity .5s ease}
+.finale-photo .photo-wrap{overflow:hidden}
+/* poster = quadro 61 recortado do sprite-3 (grade 5x5, coluna 0 linha 2) */
+.finale-photo .photo-wrap img.filme-poster{width:500%;height:500%;left:0;top:-200%}
+.finale-photo .photo-wrap canvas.on{opacity:1}
+@media(max-width:860px){.finale-photo .photo-wrap canvas,.finale-photo .photo-wrap img.filme-poster{opacity:.55}.finale-photo .photo-wrap canvas.on{opacity:.55}}
+@media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}}
 .about-sec .lead{color:#b7b2a7}
 .about-sec .stats div{background:rgba(10,10,11,.52);backdrop-filter:blur(10px)}
 .about-sec .profile{background:rgba(10,10,11,.42);backdrop-filter:blur(6px)}
@@ -433,8 +441,8 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
   <div class="stick">
     <div class="glow" aria-hidden="true"></div>
     <div class="photo-wrap" id="finale-wrap">
-      <img id="finale-img" src="assets-novos-20261221/sanderson-barba.png" alt="Sanderson Cardoso de corpo inteiro, de barba e óculos, braços cruzados, camisa azul-marinho e calça clara">
-      <div class="photo-grade" aria-hidden="true"></div>
+      <img class="filme-poster" id="finale-img" src="assets-novos-20261221/filme-sanderson/sprite-3.webp" alt="Sanderson Cardoso de corpo inteiro, de barba e óculos, braços cruzados, com luz de persiana varrendo o corpo">
+      <canvas id="finale-canvas" width="560" height="1092" aria-hidden="true"></canvas>
     </div>
     <div class="veil" aria-hidden="true"></div>
   </div>
@@ -757,15 +765,53 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 })();
 </script>
 <script>
-/* Foto de corpo inteiro (Sobre -> fim da pagina): parallax leve.
-   Progresso reversivel, lerp via rAF so com a secao perto da viewport;
-   sem movimento se o visitante prefere reducao. */
+/* Filme do Sanderson (Sobre -> fim da pagina): 100 quadros em 4
+   sprite sheets WebP (grade 5x5 de 560x1092) desenhados em canvas,
+   scrub reversivel pelo progresso do trecho final, lerp via
+   rAF so com a secao perto da viewport. Poster estatico ate carregar
+   e para quem prefere reducao de movimento. Parallax leve mantido. */
 (function(){
  try{
   var finale=document.getElementById('finale');if(!finale)return;
   var wrap=document.getElementById('finale-wrap');
+  var canvas=document.getElementById('finale-canvas');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced||!wrap)return;
+  if(!wrap||!canvas)return;
+  var ctx=canvas.getContext('2d');
+  var TOTAL=100,FW=560,FH=1092,COLS=5,PER=25;
+  var sheets=new Array(4),started=false,drawn=-1;
+  function sheetReady(i){
+   var im=sheets[Math.floor(i/PER)];
+   return !!(im&&im.complete&&im.naturalWidth);
+  }
+  function nearest(i){
+   if(sheetReady(i))return i;
+   for(var d=1;d<TOTAL;d++){
+    if(i-d>=0&&sheetReady(i-d))return i-d;
+    if(i+d<TOTAL&&sheetReady(i+d))return i+d;
+   }
+   return -1;
+  }
+  function draw(p){
+   var want=Math.round(Math.min(1,Math.max(0,p))*(TOTAL-1));
+   var i=nearest(want);
+   if(i<0||i===drawn)return;
+   drawn=i;
+   var local=i%PER;
+   ctx.drawImage(sheets[Math.floor(i/PER)],
+    (local%COLS)*FW,Math.floor(local/COLS)*FH,FW,FH,
+    0,0,canvas.width,canvas.height);
+   canvas.classList.add('on');
+  }
+  function preload(){
+   if(started||reduced)return;started=true;
+   for(var k=0;k<4;k++)(function(k){
+    var im=new Image();im.decoding='async';
+    im.onload=function(){draw(current);};
+    im.src='assets-novos-20261221/filme-sanderson/sprite-'+(k+1)+'.webp';
+    sheets[k]=im;
+   })(k);
+  }
   var target=0,current=0,raf=0,near=false;
   function progress(){
    var r=finale.getBoundingClientRect();
@@ -774,21 +820,21 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   }
   function frame(){
    raf=0;
-   current+=(target-current)*.075;
+   current+=(target-current)*.09;
    if(Math.abs(target-current)<.0004)current=target;
-   var p=current;
    if(window.innerWidth>860){
-    wrap.style.translate='0 '+((p-.5)*-16).toFixed(1)+'px';
+    wrap.style.translate='0 '+((current-.5)*-16).toFixed(1)+'px';
    }else{wrap.style.translate='';}
+   if(!reduced)draw(current);
    if(near&&current!==target)raf=requestAnimationFrame(frame);
   }
   function kick(){target=progress();if(near&&!raf)raf=requestAnimationFrame(frame);}
   if('IntersectionObserver' in window){
    new IntersectionObserver(function(es){
     near=es[0].isIntersecting;
-    if(near){target=progress();if(!raf)raf=requestAnimationFrame(frame);}
-   },{rootMargin:'35% 0px'}).observe(finale);
-  }else{near=true;}
+    if(near){preload();target=progress();if(!raf)raf=requestAnimationFrame(frame);}
+   },{rootMargin:'60% 0px'}).observe(finale);
+  }else{near=true;preload();}
   addEventListener('scroll',kick,{passive:true});
   document.addEventListener('scroll',kick,{passive:true,capture:true});
   addEventListener('resize',kick);
