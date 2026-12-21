@@ -197,27 +197,17 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
 .finale h2.big{font-size:clamp(34px,4.6vw,68px)}
 .finale-photo{position:relative;z-index:0}
 .finale-photo .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.finale-photo .glow{position:absolute;inset:0;background:radial-gradient(72% 54% at 74% 40%,rgba(201,164,92,.17),rgba(201,164,92,0) 72%)}
+.finale-photo .glow{position:absolute;inset:0;background:radial-gradient(72% 54% at 74% 40%,rgba(201,164,92,.17),rgba(201,164,92,0) 72%),radial-gradient(88% 78% at 68% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 100%)}
 .finale-photo .veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,0) 30%)}
 .finale-photo img{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);width:auto;max-width:none;display:block;filter:drop-shadow(-34px 26px 44px rgba(0,0,0,.62));-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);opacity:1;transform:none}
-/* Luz de janela sobre a foto (Sobre->fim): faixas quentes + sombras de
-   caixilho mascaradas pelo alfa do recorte, varrendo com o scroll.
-   So transform/opacity animam; blur e estatico nas camadas. */
+/* Iluminacao realista estatica sobre a foto (Sobre->fim): gradacao
+   fotografica suave, sem faixas nem animacao — luz quente direcional
+   do alto/direita, sombra fria discreta do lado oposto, mascarada
+   pelo alfa do recorte para existir so sobre o corpo. */
 .finale-photo .photo-wrap{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);aspect-ratio:319/1052;-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%)}
-.finale-photo .photo-wrap img{position:relative;right:auto;bottom:auto;height:100%;width:100%;-webkit-mask-image:none;mask-image:none}
-/* mascara fixa no container (alfa do recorte): a luz so existe sobre
-   o corpo; dentro, faixas quentes + caixilho se movem por transform */
-/* Luz de janela: foto duplicada como base dentro do grupo mascarado,
-   para os blends (screen/multiply) agirem sobre a foto de verdade.
-   Bordas duras (penumbra de poucos px), mancha de luz localizada. */
-.finale-photo .window-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;--wl-x:0%;--wl-o:.9;opacity:var(--wl-o);-webkit-mask-image:url(assets-novos-20261221/sanderson-barba.png);mask-image:url(assets-novos-20261221/sanderson-barba.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.finale-photo .wl-base{position:absolute;inset:0;width:100%;height:100%;display:block;filter:none;opacity:1}
-.finale-photo .wl-ambient{position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(100deg,rgba(88,104,142,.52),rgba(104,118,152,.44) 55%,rgba(80,96,134,.5))}
-.finale-photo .wl-panes,.finale-photo .wl-shade{position:absolute;inset:-45% -90%;will-change:transform;transform:rotate(-11deg) translate3d(var(--wl-x),0,0)}
-.finale-photo .wl-panes{mix-blend-mode:screen;filter:blur(2px);background:repeating-linear-gradient(90deg,rgba(255,196,128,.5) 0,rgba(255,216,162,.57) 70px,rgba(255,196,128,.5) 138px,rgba(255,196,128,0) 143px,rgba(255,196,128,0) 170px);-webkit-mask-image:linear-gradient(90deg,transparent 32%,#000 46%,#000 54%,transparent 68%);mask-image:linear-gradient(90deg,transparent 32%,#000 46%,#000 54%,transparent 68%)}
-.finale-photo .wl-shade{mix-blend-mode:multiply;filter:blur(1.5px);background:repeating-linear-gradient(90deg,rgba(24,32,54,0) 0 141px,rgba(24,32,54,.69) 146px,rgba(24,32,54,.69) 165px,rgba(24,32,54,0) 170px),linear-gradient(0deg,transparent 55%,rgba(24,32,54,.69) 55.7%,rgba(24,32,54,.69) 57.5%,transparent 58.2%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 44%,#000 56%,transparent 70%);mask-image:linear-gradient(90deg,transparent 30%,#000 44%,#000 56%,transparent 70%)}
-@media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}.finale-photo .window-light{--wl-o:.55}.finale-photo .wl-base{opacity:.46}}
-@media(prefers-reduced-motion:reduce){.finale-photo .window-light{--wl-x:-4%;--wl-o:.8}}
+.finale-photo .photo-wrap img{position:relative;right:auto;bottom:auto;height:100%;width:100%;-webkit-mask-image:none;mask-image:none;filter:brightness(1.04) contrast(1.06) saturate(1.05) drop-shadow(-34px 26px 44px rgba(0,0,0,.62)) drop-shadow(0 16px 22px rgba(0,0,0,.5))}
+.finale-photo .photo-grade{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:url(assets-novos-20261221/sanderson-barba.png);mask-image:url(assets-novos-20261221/sanderson-barba.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background:radial-gradient(90% 62% at 82% 18%,rgba(255,214,160,.34),rgba(255,214,160,0) 62%),linear-gradient(255deg,rgba(255,205,150,.16),rgba(255,205,150,0) 46%),linear-gradient(75deg,rgba(38,48,74,.30),rgba(38,48,74,0) 52%),linear-gradient(0deg,rgba(10,10,14,.26),rgba(10,10,14,0) 30%);mix-blend-mode:soft-light}
+@media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}.finale-photo .photo-grade{opacity:.7}}
 .about-sec .lead{color:#b7b2a7}
 .about-sec .stats div{background:rgba(10,10,11,.52);backdrop-filter:blur(10px)}
 .about-sec .profile{background:rgba(10,10,11,.42);backdrop-filter:blur(6px)}
@@ -444,7 +434,7 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
     <div class="glow" aria-hidden="true"></div>
     <div class="photo-wrap" id="finale-wrap">
       <img id="finale-img" src="assets-novos-20261221/sanderson-barba.png" alt="Sanderson Cardoso de corpo inteiro, de barba e óculos, braços cruzados, camisa azul-marinho e calça clara">
-      <div class="window-light" id="window-light" aria-hidden="true"><img class="wl-base" src="assets-novos-20261221/sanderson-barba.png" alt=""><div class="wl-ambient"></div><div class="wl-panes"></div><div class="wl-shade"></div></div>
+      <div class="photo-grade" aria-hidden="true"></div>
     </div>
     <div class="veil" aria-hidden="true"></div>
   </div>
@@ -767,15 +757,13 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 })();
 </script>
 <script>
-/* Foto de corpo inteiro (Sobre -> fim da pagina): parallax leve +
-   luz de janela varrendo o recorte conforme o scroll do trecho final.
+/* Foto de corpo inteiro (Sobre -> fim da pagina): parallax leve.
    Progresso reversivel, lerp via rAF so com a secao perto da viewport;
-   sem movimento se o visitante prefere reducao (luz estatica no CSS). */
+   sem movimento se o visitante prefere reducao. */
 (function(){
  try{
   var finale=document.getElementById('finale');if(!finale)return;
   var wrap=document.getElementById('finale-wrap');
-  var light=document.getElementById('window-light');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced||!wrap)return;
   var target=0,current=0,raf=0,near=false;
@@ -789,11 +777,6 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
    current+=(target-current)*.075;
    if(Math.abs(target-current)<.0004)current=target;
    var p=current;
-   /* caixilho atravessa o corpo da esquerda p/ direita e volta no reverse */
-   if(light){
-    light.style.setProperty('--wl-x',((-12+p*24).toFixed(2))+'%');
-    var dim=window.innerWidth<=860?0.6:1;light.style.setProperty('--wl-o',((0.5+Math.sin(p*Math.PI)*0.5)*dim).toFixed(3));
-   }
    if(window.innerWidth>860){
     wrap.style.translate='0 '+((p-.5)*-16).toFixed(1)+'px';
    }else{wrap.style.translate='';}
