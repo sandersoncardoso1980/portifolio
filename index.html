@@ -200,6 +200,20 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
 .finale-photo .glow{position:absolute;inset:0;background:radial-gradient(72% 54% at 74% 40%,rgba(201,164,92,.17),rgba(201,164,92,0) 72%)}
 .finale-photo .veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,0) 30%)}
 .finale-photo img{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);width:auto;max-width:none;display:block;filter:drop-shadow(-34px 26px 44px rgba(0,0,0,.62));-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);opacity:1;transform:none}
+/* Luz de janela sobre a foto (Sobre->fim): faixas quentes + sombras de
+   caixilho mascaradas pelo alfa do recorte, varrendo com o scroll.
+   So transform/opacity animam; blur e estatico nas camadas. */
+.finale-photo .photo-wrap{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);aspect-ratio:325/1072;-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%)}
+.finale-photo .photo-wrap img{position:relative;right:auto;bottom:auto;height:100%;width:100%;-webkit-mask-image:none;mask-image:none}
+/* mascara fixa no container (alfa do recorte): a luz so existe sobre
+   o corpo; dentro, faixas quentes + caixilho se movem por transform */
+.finale-photo .window-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;--wl-x:0%;--wl-o:.85;opacity:var(--wl-o);-webkit-mask-image:url(assets/asset-b0f3cb639d.png);mask-image:url(assets/asset-b0f3cb639d.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.finale-photo .wl-panes,.finale-photo .wl-shade{position:absolute;inset:-45% -90%;will-change:transform;transform:rotate(-13deg) translate3d(var(--wl-x),0,0)}
+.finale-photo .wl-panes{opacity:.8;filter:blur(14px);background:repeating-linear-gradient(90deg,rgba(255,176,84,0) 0 46px,rgba(255,196,110,.16) 96px,rgba(255,220,165,.4) 150px,rgba(255,188,96,.26) 214px,rgba(255,176,84,0) 286px)}
+.finale-photo .wl-shade{opacity:.85;filter:blur(7px);background:repeating-linear-gradient(90deg,rgba(18,10,3,0) 0 252px,rgba(18,10,3,.52) 282px,rgba(18,10,3,.52) 306px,rgba(18,10,3,0) 340px),linear-gradient(0deg,rgba(18,10,3,0) 44%,rgba(18,10,3,.34) 49%,rgba(18,10,3,.34) 52%,rgba(18,10,3,0) 58%)}
+.finale-photo .wl-ambient{position:absolute;inset:0;opacity:.9;background:radial-gradient(88% 62% at 78% 22%,rgba(255,206,140,.2),rgba(255,206,140,0) 68%),linear-gradient(100deg,rgba(8,8,22,.34),rgba(8,8,22,0) 46%)}
+@media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}.finale-photo .window-light{--wl-o:.5}}
+@media(prefers-reduced-motion:reduce){.finale-photo .window-light{--wl-x:-6%;--wl-o:.55}}
 .about-sec .lead{color:#b7b2a7}
 .about-sec .stats div{background:rgba(10,10,11,.52);backdrop-filter:blur(10px)}
 .about-sec .profile{background:rgba(10,10,11,.42);backdrop-filter:blur(6px)}
@@ -424,7 +438,10 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
  <aside class="finale-photo">
   <div class="stick">
     <div class="glow" aria-hidden="true"></div>
-    <img id="finale-img" src="assets/asset-b0f3cb639d.png" alt="Sanderson Cardoso de corpo inteiro, de braços cruzados, camisa azul-marinho e calça clara">
+    <div class="photo-wrap" id="finale-wrap">
+      <img id="finale-img" src="assets/asset-b0f3cb639d.png" alt="Sanderson Cardoso de corpo inteiro, de braços cruzados, camisa azul-marinho e calça clara">
+      <div class="window-light" id="window-light" aria-hidden="true"><div class="wl-ambient"></div><div class="wl-panes"></div><div class="wl-shade"></div></div>
+    </div>
     <div class="veil" aria-hidden="true"></div>
   </div>
  </aside>
@@ -746,30 +763,50 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 })();
 </script>
 <script>
-/* Foto de corpo inteiro (Sobre -> fim da pagina): visivel sempre, com
-   parallax leve durante a rolagem do trecho final. Isolado do
-   hero/carrossel; sem movimento se o visitante prefere reducao. */
+/* Foto de corpo inteiro (Sobre -> fim da pagina): parallax leve +
+   luz de janela varrendo o recorte conforme o scroll do trecho final.
+   Progresso reversivel, lerp via rAF so com a secao perto da viewport;
+   sem movimento se o visitante prefere reducao (luz estatica no CSS). */
 (function(){
  try{
   var finale=document.getElementById('finale');if(!finale)return;
-  var img=document.getElementById('finale-img');
+  var wrap=document.getElementById('finale-wrap');
+  var light=document.getElementById('window-light');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* A foto e visivel sempre; so o parallax abaixo e opcional. */
-  if(reduced||!img)return;
-  var ticking=false;
-  function parallax(){
-   ticking=false;
-   if(window.innerWidth<=860){img.style.translate='';return;}
+  if(reduced||!wrap)return;
+  var target=0,current=0,raf=0,near=false;
+  function progress(){
    var r=finale.getBoundingClientRect();
    var total=Math.max(1,r.height-window.innerHeight);
-   var p=Math.min(1,Math.max(0,-r.top/total));
-   img.style.translate='0 '+((p-.5)*-16).toFixed(1)+'px';
+   return Math.min(1,Math.max(0,-r.top/total));
   }
-  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(parallax);}}
-  addEventListener('scroll',onScroll,{passive:true});
-  document.addEventListener('scroll',onScroll,{passive:true,capture:true});
-  addEventListener('resize',onScroll);
-  parallax();
+  function frame(){
+   raf=0;
+   current+=(target-current)*.075;
+   if(Math.abs(target-current)<.0004)current=target;
+   var p=current;
+   /* caixilho atravessa o corpo da esquerda p/ direita e volta no reverse */
+   if(light){
+    light.style.setProperty('--wl-x',((-30+p*60).toFixed(2))+'%');
+    var dim=window.innerWidth<=860?0.55:1;light.style.setProperty('--wl-o',((0.55+Math.sin(p*Math.PI)*0.45)*dim).toFixed(3));
+   }
+   if(window.innerWidth>860){
+    wrap.style.translate='0 '+((p-.5)*-16).toFixed(1)+'px';
+   }else{wrap.style.translate='';}
+   if(near&&current!==target)raf=requestAnimationFrame(frame);
+  }
+  function kick(){target=progress();if(near&&!raf)raf=requestAnimationFrame(frame);}
+  if('IntersectionObserver' in window){
+   new IntersectionObserver(function(es){
+    near=es[0].isIntersecting;
+    if(near){target=progress();if(!raf)raf=requestAnimationFrame(frame);}
+   },{rootMargin:'35% 0px'}).observe(finale);
+  }else{near=true;}
+  addEventListener('scroll',kick,{passive:true});
+  document.addEventListener('scroll',kick,{passive:true,capture:true});
+  addEventListener('resize',kick);
+  target=progress();current=target;
+  if(near)raf=requestAnimationFrame(frame);
  }catch(err){}
 })();
 </script>
