@@ -190,14 +190,14 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
    do Sobre ate o fim da pagina (sticky acompanhando a rolagem),
    sangrando pela borda direita: ombro/braco e parte do tronco
    fora da visao da tela (recorte do .finale + overflow do stick) */
-.finale{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,30vw,480px);align-items:stretch;border-top:1px solid var(--line);overflow:clip}
+.finale{position:relative;background:radial-gradient(58% 46% at 86% 34%,rgba(201,164,92,.10),rgba(201,164,92,0) 68%),linear-gradient(100deg,var(--bg) 42%,#050505 78%,#000 100%);display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,30vw,480px);align-items:stretch;border-top:1px solid var(--line);overflow:clip}
 .finale-main{min-width:0;position:relative;z-index:1}
 .finale-main section.blk{border-top:0}
 .finale-main section.blk+section.blk{border-top:1px solid var(--line)}
 .finale h2.big{font-size:clamp(34px,4.6vw,68px)}
-.finale-photo{position:relative;z-index:0}
+.finale-photo{position:relative;z-index:0;background:linear-gradient(90deg,rgba(5,5,5,0) 0%,#050505 34%,#000 100%)}
 .finale-photo .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.finale-photo .glow{position:absolute;inset:0;background:radial-gradient(72% 54% at 74% 40%,rgba(201,164,92,.17),rgba(201,164,92,0) 72%),radial-gradient(88% 78% at 68% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 100%)}
+.finale-photo .glow{position:absolute;inset:0;background:radial-gradient(72% 54% at 74% 40%,rgba(214,178,110,.20),rgba(214,178,110,0) 72%),radial-gradient(88% 78% at 68% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 100%)}
 .finale-photo .veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,0) 30%)}
 .finale-photo img{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);width:auto;max-width:none;display:block;filter:drop-shadow(-34px 26px 44px rgba(0,0,0,.62));-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);opacity:1;transform:none}
 /* Iluminacao realista estatica sobre a foto (Sobre->fim): gradacao
@@ -209,10 +209,11 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
 /* Filme do Sanderson (luz de persiana) em canvas, scrub pelo scroll:
    fundo preto funde com a secao via screen + mascara suave nas bordas */
 .finale-photo .photo-wrap canvas,.finale-photo .photo-wrap img.filme-poster{position:absolute;inset:0;height:100%;width:100%;display:block;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 88%,transparent 100%),linear-gradient(180deg,#000 86%,transparent 99.5%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 88%,transparent 100%),linear-gradient(180deg,#000 86%,transparent 99.5%);mask-composite:intersect}
-.finale-photo .photo-wrap canvas{opacity:0;transition:opacity .5s ease}
+.finale-photo .photo-wrap canvas{opacity:0;transition:opacity .12s ease}
 .finale-photo .photo-wrap{overflow:hidden}
 /* poster = quadro 61 recortado do sprite-3 (grade 5x5, coluna 0 linha 2) */
-.finale-photo .photo-wrap img.filme-poster{width:500%;height:500%;left:0;top:-200%}
+.finale-photo .photo-wrap img.filme-poster{width:500%;height:500%;left:0;top:-200%;filter:none;transition:opacity .12s ease,visibility 0s linear .12s}
+.finale-photo .photo-wrap.playing img.filme-poster{opacity:0!important;visibility:hidden}
 .finale-photo .photo-wrap canvas.on{opacity:1}
 @media(max-width:860px){.finale-photo .photo-wrap canvas,.finale-photo .photo-wrap img.filme-poster{opacity:.55}.finale-photo .photo-wrap canvas.on{opacity:.55}}
 @media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}}
@@ -228,7 +229,7 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
  .finale-photo .veil{background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.55) 42%,rgba(10,10,11,.12) 78%),linear-gradient(0deg,var(--bg) 2%,rgba(10,10,11,0) 46%),linear-gradient(180deg,rgba(10,10,11,.45) 0%,rgba(10,10,11,0) 26%)}
  .about-sec .lead,.contact .lead{text-shadow:0 2px 18px rgba(0,0,0,.85)}
 }
-@media(prefers-reduced-motion:reduce){.finale-photo img{opacity:1;transform:none}@media(max-width:860px){.finale-photo img{opacity:.46}}}
+@media(prefers-reduced-motion:reduce){.finale-photo .photo-wrap canvas{display:none}.finale-photo img{opacity:1;transform:none}@media(max-width:860px){.finale-photo img{opacity:.46}}}
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,6vw,100px)}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);align-self:start}
@@ -801,7 +802,7 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
    ctx.drawImage(sheets[Math.floor(i/PER)],
     (local%COLS)*FW,Math.floor(local/COLS)*FH,FW,FH,
     0,0,canvas.width,canvas.height);
-   canvas.classList.add('on');
+   canvas.classList.add('on');wrap.classList.add('playing');
   }
   function preload(){
    if(started||reduced)return;started=true;
