@@ -59,13 +59,21 @@ nav.top a:hover{color:var(--acc)}
 #hero-cards .hcard:nth-child(4){transform:translate(-50%,-50%) translate(72vw,17vh) rotateY(-42deg) rotateZ(-3deg) scale(.78)}
 #hero-cards .hcard:nth-child(5){transform:translate(-50%,-50%) translate(-72vw,-2vh) rotateY(46deg) rotateZ(-2deg) scale(.74)}
 #hero-cards .hcard:nth-child(6){transform:translate(-50%,-50%) translate(72vw,-2vh) rotateY(-46deg) rotateZ(2deg) scale(.74)}
+#hero-cards .hcard:nth-child(7){transform:translate(-50%,-50%) translate(-72vw,-34vh) rotateY(40deg) rotateZ(-3deg) scale(.7)}
+#hero-cards .hcard:nth-child(8){transform:translate(-50%,-50%) translate(72vw,-34vh) rotateY(-40deg) rotateZ(3deg) scale(.7)}
+#hero-cards .hcard:nth-child(9){transform:translate(-50%,-50%) translate(-72vw,34vh) rotateY(44deg) rotateZ(2deg) scale(.7)}
+#hero-cards .hcard:nth-child(10){transform:translate(-50%,-50%) translate(72vw,34vh) rotateY(-44deg) rotateZ(-2deg) scale(.7)}
 @media(max-width:760px){.hcard{width:44vw}
 #hero-cards .hcard:nth-child(1){transform:translate(-50%,-50%) translate(-74vw,-24vh) rotateY(34deg) scale(.85)}
 #hero-cards .hcard:nth-child(2){transform:translate(-50%,-50%) translate(74vw,-24vh) rotateY(-34deg) scale(.85)}
 #hero-cards .hcard:nth-child(3){transform:translate(-50%,-50%) translate(-74vw,22vh) rotateY(38deg) scale(.8)}
 #hero-cards .hcard:nth-child(4){transform:translate(-50%,-50%) translate(74vw,22vh) rotateY(-38deg) scale(.8)}
 #hero-cards .hcard:nth-child(5){transform:translate(-50%,-50%) translate(-74vw,-1vh) rotateY(42deg) scale(.76)}
-#hero-cards .hcard:nth-child(6){transform:translate(-50%,-50%) translate(74vw,-1vh) rotateY(-42deg) scale(.76)}}
+#hero-cards .hcard:nth-child(6){transform:translate(-50%,-50%) translate(74vw,-1vh) rotateY(-42deg) scale(.76)}
+#hero-cards .hcard:nth-child(7){transform:translate(-50%,-50%) translate(-74vw,-38vh) rotateY(36deg) scale(.72)}
+#hero-cards .hcard:nth-child(8){transform:translate(-50%,-50%) translate(74vw,-38vh) rotateY(-36deg) scale(.72)}
+#hero-cards .hcard:nth-child(9){transform:translate(-50%,-50%) translate(-74vw,38vh) rotateY(40deg) scale(.72)}
+#hero-cards .hcard:nth-child(10){transform:translate(-50%,-50%) translate(74vw,38vh) rotateY(-40deg) scale(.72)}}
 /* Fallback CSS puro (scroll-driven) enquanto o JS do hero nao assume */
 @supports (animation-timeline: view()){
  html:not(.hero-live) .headline .l1{animation:heroOpenL linear both;animation-timeline:view();animation-range:exit 0% exit 55%}
@@ -286,6 +294,10 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
       <div class="hcard" data-hero="julliana"><img src="assets/asset-b97c5cdfe0.jpg" alt="Julliana Cardoso"><span class="num">04</span><span class="cap">Julliana Cardoso</span><span class="glabel"><b>Julliana Cardoso</b><span>Landing Page · Imobiliário</span></span></div>
       <div class="hcard" data-hero="alex"><img src="https://alex-menezes-im-veis.vercel.app/imagens/og-rafael-vasconcelos.jpg" alt="Rafael Vasconcelos — Demonstração"><span class="num">05</span><span class="cap">Rafael Vasconcelos — Demonstração</span><span class="glabel"><b>Rafael Vasconcelos — Demonstração</b><span>Landing Page · Imobiliário</span></span></div>
       <div class="hcard" data-hero="mirante"><img src="assets/asset-e4ba898dae.jpg" alt="Hotel Mirante"><span class="num">06</span><span class="cap">Hotel Mirante</span><span class="glabel"><b>Hotel Mirante</b><span>Landing Page · Hotelaria</span></span></div>
+      <div class="hcard" data-hero="walnut"><img src="assets-novos-20261221/og-walnut.jpg" alt="Cervejaria Walnut"><span class="num">07</span><span class="cap">Cervejaria Walnut</span><span class="glabel"><b>Cervejaria Walnut</b><span>Landing Page · Experiência</span></span></div>
+      <div class="hcard" data-hero="montelia"><img src="assets-novos-20261221/og-montelia.jpg" alt="Café Montélia"><span class="num">08</span><span class="cap">Café Montélia</span><span class="glabel"><b>Café Montélia</b><span>Landing Page · Cafés de Origem</span></span></div>
+      <div class="hcard" data-hero="egp"><img src="assets-novos-20261221/og-egp.jpg" alt="EGP Transportes"><span class="num">09</span><span class="cap">EGP Transportes</span><span class="glabel"><b>EGP Transportes</b><span>Landing Page · Transportes</span></span></div>
+      <div class="hcard" data-hero="vhostel"><img src="assets-novos-20261221/og-vhostel-v2.jpg" alt="V Hostel Guimarães"><span class="num">10</span><span class="cap">V Hostel Guimarães</span><span class="glabel"><b>V Hostel Guimarães</b><span>Landing Page · Hotelaria</span></span></div>
     </div>
     <div class="headline" id="headline">
       <h1><span class="l1" id="l1" style="display:block">Design que</span><span class="l2" id="l2" style="display:block">Move <em>ideias</em></span></h1>
@@ -312,7 +324,7 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
       <p class="lead reveal" style="margin-top:0;max-width:46ch">Dos destaques da abertura aos sistemas em desenvolvimento — arraste, role ou use as setas. Clique em um cartão para abrir a apresentação completa.</p>
     </div>
     <nav class="live-index reveal" aria-label="Sites no ar — ir direto ao projeto no carrossel">
-      <span class="li-label">No ar agora · 9 sites</span>
+      <span class="li-label">No ar agora · 13 sites</span>
       <button type="button" data-goto="nobreza"><b>01</b>Nobreza Semijoias</button>
       <button type="button" data-goto="lagoa"><b>02</b>Hotel Fazenda Da Lagoa</button>
       <button type="button" data-goto="mardmorros"><b>03</b>Mar D'Morros</button>
@@ -322,17 +334,21 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
       <button type="button" data-goto="corpus"><b>07</b>Corpuns Clean</button>
       <button type="button" data-goto="cetaf"><b>08</b>C.T.A.F. Clube de Tiro</button>
       <button type="button" data-goto="mirante"><b>09</b>Hotel Mirante</button>
+      <button type="button" data-goto="walnut"><b>10</b>Cervejaria Walnut</button>
+      <button type="button" data-goto="montelia"><b>11</b>Café Montélia</button>
+      <button type="button" data-goto="egp"><b>12</b>EGP Transportes</button>
+      <button type="button" data-goto="vhostel"><b>13</b>V Hostel Guimarães</button>
     </nav>
     <div class="filters reveal" role="group" aria-label="Filtrar projetos por categoria">
-      <button type="button" data-filter="all" aria-pressed="true">Todos<sup>28</sup></button>
-      <button type="button" data-filter="web" aria-pressed="false">Web · Landing Pages<sup>10</sup></button>
+      <button type="button" data-filter="all" aria-pressed="true">Todos<sup>32</sup></button>
+      <button type="button" data-filter="web" aria-pressed="false">Web · Landing Pages<sup>14</sup></button>
       <button type="button" data-filter="apps" aria-pressed="false">Aplicações e SaaS<sup>6</sup></button>
       <button type="button" data-filter="design" aria-pressed="false">Design Gráfico<sup>3</sup></button>
       <button type="button" data-filter="ia" aria-pressed="false">IA e Experimentos<sup>4</sup></button>
       <button type="button" data-filter="motion" aria-pressed="false">Vídeos e Motion<sup>5</sup></button>
     </div>
     <div class="car-bar">
-      <span class="car-count" aria-live="polite"><b id="car-now">01</b> / <span id="car-total">28</span></span>
+      <span class="car-count" aria-live="polite"><b id="car-now">01</b> / <span id="car-total">32</span></span>
       <span class="car-prog" aria-hidden="true"><i id="car-prog-fill"></i></span>
       <span class="car-arrows">
         <button type="button" id="car-prev" aria-label="Projeto anterior">←</button>
@@ -479,13 +495,13 @@ var byId={};P.forEach(function(p){byId[p.id]=p});
 
 /* ================= RENDER DAS SEÇÕES ================= */
 /* ================= CARROSSEL DE PROJETOS ================= */
-/* Todos os projetos entram, começando pelos 9 sites no ar (inclui os 6 da abertura). */
-var ORDER=['nobreza','lagoa','mardmorros','julliana','alex','odonto','corpus','cetaf','mirante','sorveteria',
+/* Todos os projetos entram, começando pelos 13 sites no ar (inclui os 10 da abertura). */
+var ORDER=['nobreza','lagoa','mardmorros','julliana','alex','odonto','corpus','cetaf','mirante','walnut','montelia','egp','vhostel','sorveteria',
  'laf360','odontopro','pykids','pricesearch','cardapio','marketplace',
  'festacolheita','lisboa','pacotes',
  'promptstudio','iabiblica','automotivas','campanhas',
  'filmenobreza','scrollmar','videolagoa','videosmarcas','videosads'];
-var GROUP={nobreza:'web',lagoa:'web',mardmorros:'web',julliana:'web',alex:'web',mirante:'web',odonto:'web',corpus:'web',cetaf:'web',sorveteria:'web',
+var GROUP={nobreza:'web',lagoa:'web',mardmorros:'web',julliana:'web',alex:'web',mirante:'web',odonto:'web',corpus:'web',cetaf:'web',walnut:'web',montelia:'web',egp:'web',vhostel:'web',sorveteria:'web',
  laf360:'apps',odontopro:'apps',pykids:'apps',pricesearch:'apps',cardapio:'apps',marketplace:'apps',
  festacolheita:'design',lisboa:'design',pacotes:'design',
  promptstudio:'ia',iabiblica:'ia',automotivas:'ia',campanhas:'ia',
