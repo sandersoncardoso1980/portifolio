@@ -203,14 +203,14 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
 /* Luz de janela sobre a foto (Sobre->fim): faixas quentes + sombras de
    caixilho mascaradas pelo alfa do recorte, varrendo com o scroll.
    So transform/opacity animam; blur e estatico nas camadas. */
-.finale-photo .photo-wrap{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);aspect-ratio:325/1072;-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%)}
+.finale-photo .photo-wrap{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);aspect-ratio:319/1052;-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%)}
 .finale-photo .photo-wrap img{position:relative;right:auto;bottom:auto;height:100%;width:100%;-webkit-mask-image:none;mask-image:none}
 /* mascara fixa no container (alfa do recorte): a luz so existe sobre
    o corpo; dentro, faixas quentes + caixilho se movem por transform */
 /* Luz de janela: foto duplicada como base dentro do grupo mascarado,
    para os blends (screen/multiply) agirem sobre a foto de verdade.
    Bordas duras (penumbra de poucos px), mancha de luz localizada. */
-.finale-photo .window-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;--wl-x:0%;--wl-o:.9;opacity:var(--wl-o);-webkit-mask-image:url(assets/asset-b0f3cb639d.png);mask-image:url(assets/asset-b0f3cb639d.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.finale-photo .window-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;--wl-x:0%;--wl-o:.9;opacity:var(--wl-o);-webkit-mask-image:url(assets-novos-20261221/sanderson-barba.png);mask-image:url(assets-novos-20261221/sanderson-barba.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .finale-photo .wl-base{position:absolute;inset:0;width:100%;height:100%;display:block;filter:none;opacity:1}
 .finale-photo .wl-ambient{position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(100deg,rgba(88,104,142,.52),rgba(104,118,152,.44) 55%,rgba(80,96,134,.5))}
 .finale-photo .wl-panes,.finale-photo .wl-shade{position:absolute;inset:-45% -90%;will-change:transform;transform:rotate(-11deg) translate3d(var(--wl-x),0,0)}
@@ -443,8 +443,8 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
   <div class="stick">
     <div class="glow" aria-hidden="true"></div>
     <div class="photo-wrap" id="finale-wrap">
-      <img id="finale-img" src="assets/asset-b0f3cb639d.png" alt="Sanderson Cardoso de corpo inteiro, de braços cruzados, camisa azul-marinho e calça clara">
-      <div class="window-light" id="window-light" aria-hidden="true"><img class="wl-base" src="assets/asset-b0f3cb639d.png" alt=""><div class="wl-ambient"></div><div class="wl-panes"></div><div class="wl-shade"></div></div>
+      <img id="finale-img" src="assets-novos-20261221/sanderson-barba.png" alt="Sanderson Cardoso de corpo inteiro, de barba e óculos, braços cruzados, camisa azul-marinho e calça clara">
+      <div class="window-light" id="window-light" aria-hidden="true"><img class="wl-base" src="assets-novos-20261221/sanderson-barba.png" alt=""><div class="wl-ambient"></div><div class="wl-panes"></div><div class="wl-shade"></div></div>
     </div>
     <div class="veil" aria-hidden="true"></div>
   </div>
