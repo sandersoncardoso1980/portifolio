@@ -207,13 +207,17 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
 .finale-photo .photo-wrap img{position:relative;right:auto;bottom:auto;height:100%;width:100%;-webkit-mask-image:none;mask-image:none}
 /* mascara fixa no container (alfa do recorte): a luz so existe sobre
    o corpo; dentro, faixas quentes + caixilho se movem por transform */
-.finale-photo .window-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;--wl-x:0%;--wl-o:.85;opacity:var(--wl-o);-webkit-mask-image:url(assets/asset-b0f3cb639d.png);mask-image:url(assets/asset-b0f3cb639d.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.finale-photo .wl-panes,.finale-photo .wl-shade{position:absolute;inset:-45% -90%;will-change:transform;transform:rotate(-13deg) translate3d(var(--wl-x),0,0)}
-.finale-photo .wl-panes{opacity:.8;filter:blur(14px);background:repeating-linear-gradient(90deg,rgba(255,176,84,0) 0 46px,rgba(255,196,110,.16) 96px,rgba(255,220,165,.4) 150px,rgba(255,188,96,.26) 214px,rgba(255,176,84,0) 286px)}
-.finale-photo .wl-shade{opacity:.85;filter:blur(7px);background:repeating-linear-gradient(90deg,rgba(18,10,3,0) 0 252px,rgba(18,10,3,.52) 282px,rgba(18,10,3,.52) 306px,rgba(18,10,3,0) 340px),linear-gradient(0deg,rgba(18,10,3,0) 44%,rgba(18,10,3,.34) 49%,rgba(18,10,3,.34) 52%,rgba(18,10,3,0) 58%)}
-.finale-photo .wl-ambient{position:absolute;inset:0;opacity:.9;background:radial-gradient(88% 62% at 78% 22%,rgba(255,206,140,.2),rgba(255,206,140,0) 68%),linear-gradient(100deg,rgba(8,8,22,.34),rgba(8,8,22,0) 46%)}
-@media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}.finale-photo .window-light{--wl-o:.5}}
-@media(prefers-reduced-motion:reduce){.finale-photo .window-light{--wl-x:-6%;--wl-o:.55}}
+/* Luz de janela: foto duplicada como base dentro do grupo mascarado,
+   para os blends (screen/multiply) agirem sobre a foto de verdade.
+   Bordas duras (penumbra de poucos px), mancha de luz localizada. */
+.finale-photo .window-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;--wl-x:0%;--wl-o:.9;opacity:var(--wl-o);-webkit-mask-image:url(assets/asset-b0f3cb639d.png);mask-image:url(assets/asset-b0f3cb639d.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.finale-photo .wl-base{position:absolute;inset:0;width:100%;height:100%;display:block;filter:none;opacity:1}
+.finale-photo .wl-ambient{position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(100deg,rgba(88,104,142,.52),rgba(104,118,152,.44) 55%,rgba(80,96,134,.5))}
+.finale-photo .wl-panes,.finale-photo .wl-shade{position:absolute;inset:-45% -90%;will-change:transform;transform:rotate(-11deg) translate3d(var(--wl-x),0,0)}
+.finale-photo .wl-panes{mix-blend-mode:screen;filter:blur(2px);background:repeating-linear-gradient(90deg,rgba(255,196,128,.5) 0,rgba(255,216,162,.57) 70px,rgba(255,196,128,.5) 138px,rgba(255,196,128,0) 143px,rgba(255,196,128,0) 170px);-webkit-mask-image:linear-gradient(90deg,transparent 32%,#000 46%,#000 54%,transparent 68%);mask-image:linear-gradient(90deg,transparent 32%,#000 46%,#000 54%,transparent 68%)}
+.finale-photo .wl-shade{mix-blend-mode:multiply;filter:blur(1.5px);background:repeating-linear-gradient(90deg,rgba(24,32,54,0) 0 141px,rgba(24,32,54,.69) 146px,rgba(24,32,54,.69) 165px,rgba(24,32,54,0) 170px),linear-gradient(0deg,transparent 55%,rgba(24,32,54,.69) 55.7%,rgba(24,32,54,.69) 57.5%,transparent 58.2%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 44%,#000 56%,transparent 70%);mask-image:linear-gradient(90deg,transparent 30%,#000 44%,#000 56%,transparent 70%)}
+@media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}.finale-photo .window-light{--wl-o:.55}.finale-photo .wl-base{opacity:.46}}
+@media(prefers-reduced-motion:reduce){.finale-photo .window-light{--wl-x:-4%;--wl-o:.8}}
 .about-sec .lead{color:#b7b2a7}
 .about-sec .stats div{background:rgba(10,10,11,.52);backdrop-filter:blur(10px)}
 .about-sec .profile{background:rgba(10,10,11,.42);backdrop-filter:blur(6px)}
@@ -440,7 +444,7 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
     <div class="glow" aria-hidden="true"></div>
     <div class="photo-wrap" id="finale-wrap">
       <img id="finale-img" src="assets/asset-b0f3cb639d.png" alt="Sanderson Cardoso de corpo inteiro, de braços cruzados, camisa azul-marinho e calça clara">
-      <div class="window-light" id="window-light" aria-hidden="true"><div class="wl-ambient"></div><div class="wl-panes"></div><div class="wl-shade"></div></div>
+      <div class="window-light" id="window-light" aria-hidden="true"><img class="wl-base" src="assets/asset-b0f3cb639d.png" alt=""><div class="wl-ambient"></div><div class="wl-panes"></div><div class="wl-shade"></div></div>
     </div>
     <div class="veil" aria-hidden="true"></div>
   </div>
@@ -787,8 +791,8 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
    var p=current;
    /* caixilho atravessa o corpo da esquerda p/ direita e volta no reverse */
    if(light){
-    light.style.setProperty('--wl-x',((-30+p*60).toFixed(2))+'%');
-    var dim=window.innerWidth<=860?0.55:1;light.style.setProperty('--wl-o',((0.55+Math.sin(p*Math.PI)*0.45)*dim).toFixed(3));
+    light.style.setProperty('--wl-x',((-12+p*24).toFixed(2))+'%');
+    var dim=window.innerWidth<=860?0.6:1;light.style.setProperty('--wl-o',((0.5+Math.sin(p*Math.PI)*0.5)*dim).toFixed(3));
    }
    if(window.innerWidth>860){
     wrap.style.translate='0 '+((p-.5)*-16).toFixed(1)+'px';
