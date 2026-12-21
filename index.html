@@ -190,15 +190,32 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
    do Sobre ate o fim da pagina (sticky acompanhando a rolagem),
    sangrando pela borda direita: ombro/braco e parte do tronco
    fora da visao da tela (recorte do .finale + overflow do stick) */
-.finale{position:relative;background:radial-gradient(58% 46% at 86% 34%,rgba(201,164,92,.10),rgba(201,164,92,0) 68%),linear-gradient(100deg,var(--bg) 42%,#050505 78%,#000 100%);display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,30vw,480px);align-items:stretch;border-top:1px solid var(--line);overflow:clip}
+/* Fundo continuo unico do trecho final (correcao da emenda vertical,
+   2026-12-21): um so gradiente largo e quente pintado na .finale inteira,
+   de ponta a ponta, sem nenhum fundo proprio na coluna da foto.
+   O preto do filme funde nele via screen; nada e pintado por cima do
+   video no desktop (veu removido, ver abaixo). */
+.finale{position:relative;background:radial-gradient(52% 40% at 84% 30%,rgba(214,178,110,.06),rgba(214,178,110,.02) 48%,rgba(214,178,110,0) 78%),radial-gradient(76% 62% at 80% 58%,rgba(201,164,92,.035),rgba(201,164,92,.012) 52%,rgba(201,164,92,0) 80%),linear-gradient(90deg,var(--bg) 0%,#0a0908 36%,#080706 58%,#060504 78%,#040403 100%);display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,30vw,480px);align-items:stretch;border-top:1px solid var(--line);overflow:clip}
 .finale-main{min-width:0;position:relative;z-index:1}
 .finale-main section.blk{border-top:0}
-.finale-main section.blk+section.blk{border-top:1px solid var(--line)}
+/* Divisorias horizontais desvanecem bem antes da coluna do video,
+   em vez de terminar secas exatamente na antiga emenda. */
+.finale-main section.blk+section.blk,.finale-main footer{border-top:0;background-image:linear-gradient(90deg,var(--line) 0%,var(--line) 58%,rgba(242,239,233,0) 94%);background-size:100% 1px;background-repeat:no-repeat;background-position:top left}
+/* Especificidade maior que .about-sec .profile (que vem depois no
+   arquivo): as linhas e o preenchimento translucido desvanecem juntos
+   para a direita, sem retangulo encostando na coluna do video. */
+.finale .about-sec .profile{border-top:0;border-bottom:0;backdrop-filter:none;background-image:linear-gradient(90deg,var(--line) 0%,var(--line) 58%,rgba(242,239,233,0) 94%),linear-gradient(90deg,var(--line) 0%,var(--line) 58%,rgba(242,239,233,0) 94%),linear-gradient(90deg,rgba(10,10,11,.42) 0%,rgba(10,10,11,.42) 60%,rgba(10,10,11,0) 98%);background-size:100% 1px,100% 1px,100% 100%;background-repeat:no-repeat;background-position:top left,bottom left,top left}
 .finale h2.big{font-size:clamp(34px,4.6vw,68px)}
-.finale-photo{position:relative;z-index:0;background:linear-gradient(90deg,rgba(5,5,5,0) 0%,#050505 34%,#000 100%)}
+/* Sem fundo proprio na coluna: quem pinta atras do video e a .finale.
+   O glow quente acompanha o sticky, mas o raio dele morre bem antes da
+   borda esquerda da coluna (alfa zero ali), e a vinheta escura que era
+   recortada nessa borda saiu — nada com valor diferente de zero e
+   cortado na vertical. Veu desktop removido: a mascara do canvas ja
+   faz o feather da esquerda do filme; sem sobreposicao, so o video. */
+.finale-photo{position:relative;z-index:0;background:none}
 .finale-photo .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.finale-photo .glow{position:absolute;inset:0;background:radial-gradient(72% 54% at 74% 40%,rgba(214,178,110,.20),rgba(214,178,110,0) 72%),radial-gradient(88% 78% at 68% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 100%)}
-.finale-photo .veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,0) 30%)}
+.finale-photo .glow{position:absolute;inset:0;background:radial-gradient(66% 54% at 82% 40%,rgba(214,178,110,.15),rgba(214,178,110,.06) 38%,rgba(214,178,110,.02) 58%,rgba(214,178,110,0) 80%)}
+.finale-photo .veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:none}
 .finale-photo img{position:absolute;right:-15%;bottom:0;height:min(96svh,1120px);width:auto;max-width:none;display:block;filter:drop-shadow(-34px 26px 44px rgba(0,0,0,.62));-webkit-mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 89%,transparent 99.5%);opacity:1;transform:none}
 /* Iluminacao realista estatica sobre a foto (Sobre->fim): gradacao
    fotografica suave, sem faixas nem animacao — luz quente direcional
@@ -215,21 +232,38 @@ h2.big{font-size:clamp(34px,6.2vw,84px);line-height:1.02;font-weight:820;font-st
 .finale-photo .photo-wrap img.filme-poster{width:500%;height:500%;left:0;top:-200%;filter:none;transition:opacity .12s ease,visibility 0s linear .12s}
 .finale-photo .photo-wrap.playing img.filme-poster{opacity:0!important;visibility:hidden}
 .finale-photo .photo-wrap canvas.on{opacity:1}
-@media(max-width:860px){.finale-photo .photo-wrap canvas,.finale-photo .photo-wrap img.filme-poster{opacity:.55}.finale-photo .photo-wrap canvas.on{opacity:.55}}
-@media(max-width:860px){.finale-photo .photo-wrap{right:-16%;height:100%}}
 .about-sec .lead{color:#b7b2a7}
 .about-sec .stats div{background:rgba(10,10,11,.52);backdrop-filter:blur(10px)}
 .about-sec .profile{background:rgba(10,10,11,.42);backdrop-filter:blur(6px)}
 @media(max-width:1180px){.finale .profile{grid-template-columns:1fr}.finale .profile .btn{justify-self:start}}
 @media(max-width:860px){
- .finale{grid-template-columns:1fr}
- .finale-photo{position:absolute;top:0;right:0;width:78vw;height:min(660px,88svh);pointer-events:none}
+ /* Mobile (2026-12-21): o video sai de tras do texto e ganha banda
+    propria entre Sobre e Contato. Antes ele ficava absoluto no topo,
+    cortado a direita (right:-16%), a 55% sobre os paragrafos, e o
+    scrub rodava pelo trecho inteiro enquanto o video ja tinha saido
+    da tela. Agora: texto sobre fundo limpo, corpo inteiro e grande
+    na banda, opacidade cheia, fundo preto fundindo nas bordas. */
+ .finale{display:flex;flex-direction:column;background:radial-gradient(90% 22% at 50% 46%,rgba(214,178,110,.07),rgba(214,178,110,0) 70%),linear-gradient(180deg,var(--bg) 0%,#080706 30%,#050404 68%,#040403 100%)}
+ .finale-main{display:contents}
+ .finale #sobre{order:1}
+ .finale-photo{order:2;position:relative;top:auto;right:auto;width:100%;height:min(88svh,780px);min-height:540px;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,4,0) 0%,#000 15%,#000 85%,rgba(4,4,3,0) 100%)}
+ .finale #contato{order:3}
+ .finale footer{order:4}
  .finale-photo .stick{position:relative;height:100%}
- .finale-photo img{right:-16%;height:100%;opacity:.46;transform:none}
- .finale-photo .veil{background:linear-gradient(90deg,var(--bg) 0%,rgba(10,10,11,.55) 42%,rgba(10,10,11,.12) 78%),linear-gradient(0deg,var(--bg) 2%,rgba(10,10,11,0) 46%),linear-gradient(180deg,rgba(10,10,11,.45) 0%,rgba(10,10,11,0) 26%)}
- .about-sec .lead,.contact .lead{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+ .finale-photo .glow{background:radial-gradient(78% 58% at 50% 42%,rgba(214,178,110,.16),rgba(214,178,110,.05) 46%,rgba(214,178,110,0) 76%)}
+ .finale-photo .photo-wrap{left:50%;right:auto;bottom:0;height:min(100%,192vw);translate:-50% 0}
+ .finale-photo .photo-wrap canvas.on{opacity:1}
+ .finale-photo .photo-wrap img.filme-poster{opacity:1}
+ .finale-photo .veil{background:linear-gradient(180deg,rgba(7,6,5,.96) 0%,rgba(7,6,5,0) 13%,rgba(4,4,3,0) 87%,rgba(4,4,3,.96) 100%),linear-gradient(90deg,rgba(4,4,3,.55) 0%,rgba(4,4,3,0) 12%,rgba(4,4,3,0) 88%,rgba(4,4,3,.55) 100%)}
+ .finale h2.big{font-size:clamp(32px,9.4vw,44px)}
+ .finale .lead{font-size:16px;color:#c9c4b8}
+ .about-sec .stats div{background:rgba(18,17,15,.78)}
+ .finale .about-sec .profile{background:rgba(18,17,15,.66);backdrop-filter:none}
+ .finale .profile h3{white-space:normal;overflow-wrap:anywhere}
+ .contact{padding-bottom:72px}
+ .contact-links .btn{padding:18px 26px}
 }
-@media(prefers-reduced-motion:reduce){.finale-photo .photo-wrap canvas{display:none}.finale-photo img{opacity:1;transform:none}@media(max-width:860px){.finale-photo img{opacity:.46}}}
+@media(prefers-reduced-motion:reduce){.finale-photo .photo-wrap canvas{display:none}.finale-photo img{opacity:1;transform:none}@media(max-width:860px){.finale-photo img{opacity:1}}}
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,6vw,100px)}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);align-self:start}
@@ -776,6 +810,7 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   var finale=document.getElementById('finale');if(!finale)return;
   var wrap=document.getElementById('finale-wrap');
   var canvas=document.getElementById('finale-canvas');
+  var photo=document.querySelector('.finale-photo');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!wrap||!canvas)return;
   var ctx=canvas.getContext('2d');
@@ -815,6 +850,11 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   }
   var target=0,current=0,raf=0,near=false;
   function progress(){
+   if(window.innerWidth<=860&&photo){
+    /* mobile: scrub enquanto a banda do video cruza a tela */
+    var pr=photo.getBoundingClientRect();
+    return Math.min(1,Math.max(0,(window.innerHeight-pr.top)/(window.innerHeight+pr.height)));
+   }
    var r=finale.getBoundingClientRect();
    var total=Math.max(1,r.height-window.innerHeight);
    return Math.min(1,Math.max(0,-r.top/total));
