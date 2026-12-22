@@ -63,6 +63,7 @@ nav.top a:hover{color:var(--acc)}
 #hero-cards .hcard:nth-child(8){transform:translate(-50%,-50%) translate(72vw,-34vh) rotateY(-40deg) rotateZ(3deg) scale(.7)}
 #hero-cards .hcard:nth-child(9){transform:translate(-50%,-50%) translate(-72vw,34vh) rotateY(44deg) rotateZ(2deg) scale(.7)}
 #hero-cards .hcard:nth-child(10){transform:translate(-50%,-50%) translate(72vw,34vh) rotateY(-44deg) rotateZ(-2deg) scale(.7)}
+#hero-cards .hcard:nth-child(11){transform:translate(-50%,-50%) translate(-72vw,-2vh) rotateY(44deg) rotateZ(2deg) scale(.7)}
 @media(max-width:760px){.hcard{width:44vw}
 #hero-cards .hcard:nth-child(1){transform:translate(-50%,-50%) translate(-74vw,-24vh) rotateY(34deg) scale(.85)}
 #hero-cards .hcard:nth-child(2){transform:translate(-50%,-50%) translate(74vw,-24vh) rotateY(-34deg) scale(.85)}
@@ -73,7 +74,8 @@ nav.top a:hover{color:var(--acc)}
 #hero-cards .hcard:nth-child(7){transform:translate(-50%,-50%) translate(-74vw,-38vh) rotateY(36deg) scale(.72)}
 #hero-cards .hcard:nth-child(8){transform:translate(-50%,-50%) translate(74vw,-38vh) rotateY(-36deg) scale(.72)}
 #hero-cards .hcard:nth-child(9){transform:translate(-50%,-50%) translate(-74vw,38vh) rotateY(40deg) scale(.72)}
-#hero-cards .hcard:nth-child(10){transform:translate(-50%,-50%) translate(74vw,38vh) rotateY(-40deg) scale(.72)}}
+#hero-cards .hcard:nth-child(10){transform:translate(-50%,-50%) translate(74vw,38vh) rotateY(-40deg) scale(.72)}
+#hero-cards .hcard:nth-child(11){transform:translate(-50%,-50%) translate(-74vw,-1vh) rotateY(42deg) scale(.72)}}
 /* Fallback CSS puro (scroll-driven) enquanto o JS do hero nao assume */
 @supports (animation-timeline: view()){
  html:not(.hero-live) .headline .l1{animation:heroOpenL linear both;animation-timeline:view();animation-range:exit 0% exit 55%}
@@ -349,6 +351,7 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
       <div class="hcard" data-hero="montelia"><img src="assets-novos-20261221/og-montelia.jpg" alt="Café Montélia"><span class="num">08</span><span class="cap">Café Montélia</span><span class="glabel"><b>Café Montélia</b><span>Landing Page · Cafés de Origem</span></span></div>
       <div class="hcard" data-hero="egp"><img src="assets-novos-20261221/og-egp.jpg" alt="EGP Transportes"><span class="num">09</span><span class="cap">EGP Transportes</span><span class="glabel"><b>EGP Transportes</b><span>Landing Page · Transportes</span></span></div>
       <div class="hcard" data-hero="vhostel"><img src="assets-novos-20261221/og-vhostel-v2.jpg" alt="V Hostel Guimarães"><span class="num">10</span><span class="cap">V Hostel Guimarães</span><span class="glabel"><b>V Hostel Guimarães</b><span>Landing Page · Hotelaria</span></span></div>
+      <div class="hcard" data-hero="marea"><img src="https://marearesort.alquimia-digital.workers.dev/assets/og-v1.jpg" alt="MARÉA Resort &amp; Spa — Demonstração"><span class="num">11</span><span class="cap">MARÉA Resort &amp; Spa — Demonstração</span><span class="glabel"><b>MARÉA Resort &amp; Spa — Demonstração</b><span>Landing Page · Hotelaria</span></span></div>
     </div>
     <div class="headline" id="headline">
       <h1><span class="l1" id="l1" style="display:block">Design que</span><span class="l2" id="l2" style="display:block">Move <em>ideias</em></span></h1>
@@ -375,7 +378,7 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
       <p class="lead reveal" style="margin-top:0;max-width:46ch">Dos destaques da abertura aos sistemas em desenvolvimento — arraste, role ou use as setas. Clique em um cartão para abrir a apresentação completa.</p>
     </div>
     <nav class="live-index reveal" aria-label="Sites no ar — ir direto ao projeto no carrossel">
-      <span class="li-label">No ar agora · 13 sites</span>
+      <span class="li-label">No ar agora · 14 sites</span>
       <button type="button" data-goto="nobreza"><b>01</b>Nobreza Semijoias</button>
       <button type="button" data-goto="lagoa"><b>02</b>Hotel Fazenda Da Lagoa</button>
       <button type="button" data-goto="mardmorros"><b>03</b>Mar D'Morros</button>
@@ -389,17 +392,18 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
       <button type="button" data-goto="montelia"><b>11</b>Café Montélia</button>
       <button type="button" data-goto="egp"><b>12</b>EGP Transportes</button>
       <button type="button" data-goto="vhostel"><b>13</b>V Hostel Guimarães</button>
+      <button type="button" data-goto="marea"><b>14</b>MARÉA Resort &amp; Spa — Demonstração</button>
     </nav>
     <div class="filters reveal" role="group" aria-label="Filtrar projetos por categoria">
-      <button type="button" data-filter="all" aria-pressed="true">Todos<sup>32</sup></button>
-      <button type="button" data-filter="web" aria-pressed="false">Web · Landing Pages<sup>14</sup></button>
+      <button type="button" data-filter="all" aria-pressed="true">Todos<sup>33</sup></button>
+      <button type="button" data-filter="web" aria-pressed="false">Web · Landing Pages<sup>15</sup></button>
       <button type="button" data-filter="apps" aria-pressed="false">Aplicações e SaaS<sup>6</sup></button>
       <button type="button" data-filter="design" aria-pressed="false">Design Gráfico<sup>3</sup></button>
       <button type="button" data-filter="ia" aria-pressed="false">IA e Experimentos<sup>4</sup></button>
       <button type="button" data-filter="motion" aria-pressed="false">Vídeos e Motion<sup>5</sup></button>
     </div>
     <div class="car-bar">
-      <span class="car-count" aria-live="polite"><b id="car-now">01</b> / <span id="car-total">32</span></span>
+      <span class="car-count" aria-live="polite"><b id="car-now">01</b> / <span id="car-total">33</span></span>
       <span class="car-prog" aria-hidden="true"><i id="car-prog-fill"></i></span>
       <span class="car-arrows">
         <button type="button" id="car-prev" aria-label="Projeto anterior">←</button>
@@ -427,7 +431,7 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
         <a class="btn reveal" href="https://wa.me/5531991222846" target="_blank" rel="noopener">Vamos conversar →</a>
       </div>
       <div class="stats reveal">
-        <div><b>9</b><span>Experiências no ar</span></div>
+        <div><b>14</b><span>Experiências no ar</span></div>
         <div><b>6</b><span>Áreas de atuação</span></div>
         <div><b>MG</b><span>Base em Minas Gerais</span></div>
         <div><b>304</b><span>Publicações no Instagram</span></div>
@@ -517,6 +521,7 @@ var P=[
 {id:'montelia',name:'Café Montélia',cat:'Landing Page · Cafés de Origem',img:'assets-novos-20261221/og-montelia.jpg',url:'https://cafemontelia.alquimia-digital.workers.dev/',status:'No ar',desc:'Cafés especiais do Sul de Minas, linhas Chocolate e Gourmet em 250g e 500g, varejo e revenda pelo WhatsApp.',goal:'Dar à marca uma vitrine premium que apresenta as linhas e converte revendedores e clientes no WhatsApp.',sol:'Filme cinematográfico controlado pelo scroll — plantação, café caindo e lounge verde — com a xícara ancorada como protagonista.',tech:'HTML · CSS · JavaScript · Scrolltelling · Cloudflare'},
 {id:'egp',name:'EGP Transportes',cat:'Landing Page · Transportes',img:'assets-novos-20261221/og-egp.jpg',url:'https://egp.alquimia-digital.workers.dev/',status:'No ar',desc:'Transportes e locações: caminhões basculantes, escavadeiras, carretas e caminhões-pipa, com cultura de segurança em destaque.',goal:'Apresentar a frota e a credibilidade da operação para gerar pedidos de orçamento pelo WhatsApp.',sol:'Caminhão em rotação 360° comandada pelo scroll e pelo mouse, frota e segurança em capítulos editoriais.',tech:'HTML · CSS · JavaScript · Scrolltelling · Cloudflare'},
 {id:'vhostel',name:'V Hostel Guimarães',cat:'Landing Page · Hotelaria',img:'assets-novos-20261221/og-vhostel-v2.jpg',url:'https://vhostel-two.vercel.app/',status:'No ar',desc:'Hostel em Guimarães, Portugal, em cinco idiomas, com piscina sazonal, café da manhã e reserva pelo WhatsApp.',goal:'Receber hóspedes internacionais com uma página premium na língua de cada visitante.',sol:'Página multilíngue com mergulho cinematográfico da vista aérea ao hall, fotos reais e formulário que abre no WhatsApp.',tech:'HTML · CSS · JavaScript · 5 idiomas · Vercel'},
+{id:'marea',name:'MARÉA Resort & Spa — Demonstração',cat:'Landing Page · Hotelaria',img:'https://marearesort.alquimia-digital.workers.dev/assets/og-v1.jpg',url:'https://marearesort.alquimia-digital.workers.dev/',status:'No ar',desc:'Demonstração fictícia de resort premium: filme de piscina em scrollytelling, com a câmera afastando conforme a rolagem, cinco idiomas e reserva pelo WhatsApp.',goal:'Mostrar o padrão de uma landing page de hotelaria de luxo — desejo primeiro, reserva em um toque.',sol:'Filme controlado pelo scroll com splash de carregamento, capítulos panorâmicos, seletor de idioma com globo e formulário de reserva no final.',tech:'HTML · CSS · JavaScript · Scrolltelling · 5 idiomas · Cloudflare'},
 {id:'odonto',name:'OdontoCentro Sul',cat:'Landing Page · Saúde',img:'assets/asset-4912f3f3e0.jpg',url:'https://odontocentrosul.vercel.app/',status:'No ar',desc:'Odontologia clínica e estética em Lourdes, Belo Horizonte: implantes, Invisalign, clareamento e scanner intraoral iTero.',goal:'Apresentar tecnologia e cuidado em uma página que gera agendamento de avaliação pelo WhatsApp.',sol:'Direção visual limpa e premium, tratamentos organizados e chamada de agendamento sempre à mão.',tech:'HTML · CSS · JavaScript · Vercel'},
 {id:'corpus',name:'Corpuns Clean',cat:'Landing Page · Estética',img:'assets/asset-ba66bf47eb.jpg',url:'https://corpunsclean.vercel.app/',status:'No ar',desc:'Centro avançado de depilação a laser e estética de alta tecnologia em Conselheiro Lafaiete-MG.',goal:'Transformar reputação — nota máxima nas avaliações — em agendamentos pelo WhatsApp.',sol:'Página de alta conversão com prova social em destaque, tratamentos e contato direto.',tech:'HTML · CSS · JavaScript · Vercel'},
 {id:'cetaf',name:'C.T.A.F. — Clube de Tiro',cat:'Landing Page · Esporte',img:'assets/asset-3e978ffde6.jpg',url:'https://cetafmg.vercel.app/',status:'No ar',desc:'Clube de tiro em Queluzito-MG: cursos de armamento e tiro, introdução ao tiro, curso IAT e aquisição de arma de fogo.',goal:'Apresentar cursos e estrutura com autoridade — campeão do Torneio Interclubes 2025 — e captar alunos.',sol:'Identidade forte, cursos organizados por nível e caminho curto até a matrícula.',tech:'HTML · CSS · JavaScript · Vercel'},
@@ -549,13 +554,13 @@ var byId={};P.forEach(function(p){byId[p.id]=p});
 
 /* ================= RENDER DAS SEÇÕES ================= */
 /* ================= CARROSSEL DE PROJETOS ================= */
-/* Todos os projetos entram, começando pelos 13 sites no ar (inclui os 10 da abertura). */
-var ORDER=['nobreza','lagoa','mardmorros','julliana','alex','odonto','corpus','cetaf','mirante','walnut','montelia','egp','vhostel','sorveteria',
+/* Todos os projetos entram, começando pelos 14 sites no ar (inclui os 11 da abertura). */
+var ORDER=['nobreza','lagoa','mardmorros','julliana','alex','odonto','corpus','cetaf','mirante','walnut','montelia','egp','vhostel','marea','sorveteria',
  'laf360','odontopro','pykids','pricesearch','cardapio','marketplace',
  'festacolheita','lisboa','pacotes',
  'promptstudio','iabiblica','automotivas','campanhas',
  'filmenobreza','scrollmar','videolagoa','videosmarcas','videosads'];
-var GROUP={nobreza:'web',lagoa:'web',mardmorros:'web',julliana:'web',alex:'web',mirante:'web',odonto:'web',corpus:'web',cetaf:'web',walnut:'web',montelia:'web',egp:'web',vhostel:'web',sorveteria:'web',
+var GROUP={nobreza:'web',lagoa:'web',mardmorros:'web',julliana:'web',alex:'web',mirante:'web',odonto:'web',corpus:'web',cetaf:'web',walnut:'web',montelia:'web',egp:'web',vhostel:'web',marea:'web',sorveteria:'web',
  laf360:'apps',odontopro:'apps',pykids:'apps',pricesearch:'apps',cardapio:'apps',marketplace:'apps',
  festacolheita:'design',lisboa:'design',pacotes:'design',
  promptstudio:'ia',iabiblica:'ia',automotivas:'ia',campanhas:'ia',
