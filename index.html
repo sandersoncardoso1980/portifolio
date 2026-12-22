@@ -47,35 +47,17 @@ nav.top a:hover{color:var(--acc)}
 .hcard img,.hcard video{width:100%;height:100%;object-fit:cover;display:block;border:1px solid rgba(242,239,233,.10)}
 .hcard .num{position:absolute;top:12px;left:14px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.9)}
 .hcard .cap{position:absolute;left:14px;bottom:12px;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 16px rgba(0,0,0,.95)}
-.hcard .glabel{position:absolute;left:0;right:0;top:calc(100% + 12px);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);line-height:1.55;opacity:0;pointer-events:none}
-.hcard .glabel b{display:block;color:var(--ink);font-weight:700;font-size:11px}
+.hcard .glabel{position:absolute;left:0;right:0;top:calc(100% + 8px);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);line-height:1.55;opacity:0;pointer-events:none}
+.hcard .glabel b{display:block;color:var(--ink);font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hcard .glabel span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Abertura: cartoes totalmente fora da visao nas laterais; surgem
    assim que o scroll comeca (o JS assume e anima a entrada). */
-#hero-cards .hcard:nth-child(1){transform:translate(-50%,-50%) translate(-72vw,-19vh) rotateY(38deg) rotateZ(-4deg) scale(.82)}
-#hero-cards .hcard:nth-child(2){transform:translate(-50%,-50%) translate(72vw,-19vh) rotateY(-38deg) rotateZ(4deg) scale(.82)}
-#hero-cards .hcard:nth-child(3){transform:translate(-50%,-50%) translate(-72vw,17vh) rotateY(42deg) rotateZ(3deg) scale(.78)}
-#hero-cards .hcard:nth-child(4){transform:translate(-50%,-50%) translate(72vw,17vh) rotateY(-42deg) rotateZ(-3deg) scale(.78)}
-#hero-cards .hcard:nth-child(5){transform:translate(-50%,-50%) translate(-72vw,-2vh) rotateY(46deg) rotateZ(-2deg) scale(.74)}
-#hero-cards .hcard:nth-child(6){transform:translate(-50%,-50%) translate(72vw,-2vh) rotateY(-46deg) rotateZ(2deg) scale(.74)}
-#hero-cards .hcard:nth-child(7){transform:translate(-50%,-50%) translate(-72vw,-34vh) rotateY(40deg) rotateZ(-3deg) scale(.7)}
-#hero-cards .hcard:nth-child(8){transform:translate(-50%,-50%) translate(72vw,-34vh) rotateY(-40deg) rotateZ(3deg) scale(.7)}
-#hero-cards .hcard:nth-child(9){transform:translate(-50%,-50%) translate(-72vw,34vh) rotateY(44deg) rotateZ(2deg) scale(.7)}
-#hero-cards .hcard:nth-child(10){transform:translate(-50%,-50%) translate(72vw,34vh) rotateY(-44deg) rotateZ(-2deg) scale(.7)}
-#hero-cards .hcard:nth-child(11){transform:translate(-50%,-50%) translate(-72vw,-2vh) rotateY(44deg) rotateZ(2deg) scale(.7)}
-@media(max-width:760px){.hcard{width:44vw}
-#hero-cards .hcard:nth-child(1){transform:translate(-50%,-50%) translate(-74vw,-24vh) rotateY(34deg) scale(.85)}
-#hero-cards .hcard:nth-child(2){transform:translate(-50%,-50%) translate(74vw,-24vh) rotateY(-34deg) scale(.85)}
-#hero-cards .hcard:nth-child(3){transform:translate(-50%,-50%) translate(-74vw,22vh) rotateY(38deg) scale(.8)}
-#hero-cards .hcard:nth-child(4){transform:translate(-50%,-50%) translate(74vw,22vh) rotateY(-38deg) scale(.8)}
-#hero-cards .hcard:nth-child(5){transform:translate(-50%,-50%) translate(-74vw,-1vh) rotateY(42deg) scale(.76)}
-#hero-cards .hcard:nth-child(6){transform:translate(-50%,-50%) translate(74vw,-1vh) rotateY(-42deg) scale(.76)}
-#hero-cards .hcard:nth-child(7){transform:translate(-50%,-50%) translate(-74vw,-38vh) rotateY(36deg) scale(.72)}
-#hero-cards .hcard:nth-child(8){transform:translate(-50%,-50%) translate(74vw,-38vh) rotateY(-36deg) scale(.72)}
-#hero-cards .hcard:nth-child(9){transform:translate(-50%,-50%) translate(-74vw,38vh) rotateY(40deg) scale(.72)}
-#hero-cards .hcard:nth-child(10){transform:translate(-50%,-50%) translate(74vw,38vh) rotateY(-40deg) scale(.72)}
-#hero-cards .hcard:nth-child(11){transform:translate(-50%,-50%) translate(-74vw,-1vh) rotateY(42deg) scale(.72)}}
+#hero-cards .hcard:nth-child(odd){transform:translate(-50%,-50%) translate(-74vw,-4vh) rotateY(42deg) rotateZ(-3deg) scale(.78)}
+#hero-cards .hcard:nth-child(even){transform:translate(-50%,-50%) translate(74vw,4vh) rotateY(-42deg) rotateZ(3deg) scale(.78)}
+@media(max-width:760px){.hcard{width:44vw}.hcard .cap{font-size:9px;letter-spacing:.1em;left:10px;bottom:9px}.hcard .num{font-size:9px;top:9px;left:10px}.hcard .glabel{font-size:9px}.hcard .glabel b{font-size:10px}
+#hero-cards .hcard:nth-child(odd){transform:translate(-50%,-50%) translate(-76vw,-4vh) rotateY(38deg) scale(.8)}
+#hero-cards .hcard:nth-child(even){transform:translate(-50%,-50%) translate(76vw,4vh) rotateY(-38deg) scale(.8)}}
 /* Fallback CSS puro (scroll-driven) enquanto o JS do hero nao assume */
 @supports (animation-timeline: view()){
  html:not(.hero-live) .headline .l1{animation:heroOpenL linear both;animation-timeline:view();animation-range:exit 0% exit 55%}
@@ -720,23 +702,43 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
  var W=0,H=0,mobile=false,cardW=0,grid=[],collage=[];
  function layout(){
    W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;mobile=W<760;
-   var cols=mobile?2:3,rows=Math.ceil(els.length/cols);
-   var margin=mobile?18:48,gap=mobile?14:24,labelH=48,rowGap=labelH+(mobile?12:18);
-   cardW=Math.min((W-margin*2-gap*(cols-1))/cols,480);
-   var maxCardH=(H-150-(rows-1)*rowGap-labelH)/rows;
-   cardW=Math.max(120,Math.min(cardW,maxCardH/0.625));
+   var n=els.length;
+   var margin=mobile?16:44,gapX=mobile?12:22,gapY=mobile?10:16;
+   var labelH=mobile?38:42,rowGap=labelH+gapY;
+   var safeTop=mobile?70:82,safeBottom=mobile?22:28;
+   var availW=W-margin*2,availH=Math.max(200,H-safeTop-safeBottom);
+   /* Colunas adaptativas: testa as opcoes viaveis e escolhe a que da o
+      maior card cabendo inteiro (com label) na area util. Cresce com
+      novos projetos sem cortar: mais cards -> mais colunas/cards menores. */
+   var minCols=mobile?2:3,maxCols=Math.min(n,mobile?4:6),best=null;
+   for(var cols=minCols;cols<=maxCols;cols++){
+     var rows=Math.ceil(n/cols);
+     var byW=(availW-gapX*(cols-1))/cols;
+     var byH=((availH-(rows-1)*rowGap-labelH)/rows)/0.625;
+     var w=Math.min(byW,byH,480);
+     if(!best||w>best.w+0.5)best={cols:cols,rows:rows,w:w};
+   }
+   var cols=best.cols,rows=best.rows;
+   cardW=Math.max(72,best.w);
    var cardH=cardW*0.625;
-   var totalW=cols*cardW+(cols-1)*gap,totalH=rows*cardH+(rows-1)*rowGap+labelH;
-   var startX=(W-totalW)/2,startY=(H-totalH)/2+16;
+   var totalH=rows*cardH+(rows-1)*rowGap+labelH;
+   var startY=safeTop+Math.max(0,(availH-totalH)/2);
    grid=[];collage=[];
    els.forEach(function(d,i){
      d.style.width=cardW+'px';
      var col=i%cols,row=Math.floor(i/cols);
-     var gx=startX+col*(cardW+gap)+cardW/2-W/2;
+     var inRow=Math.min(cols,n-row*cols); /* ultima fileira centrada */
+     var rowW=inRow*cardW+(inRow-1)*gapX;
+     var gx=(W-rowW)/2+col*(cardW+gapX)+cardW/2-W/2;
      var gy=startY+row*(cardH+rowGap)+cardH/2-H/2;
      grid.push({x:gx,y:gy});
-     collage.push({x:gx*(mobile?1.04:1.08),y:gy*1.06+(i%2?10:-10),
-       rz:(i%2?1:-1)*(mobile?1.6:2.6),sc:mobile?1.04:1.10});
+     var sc=mobile?1.03:1.08;
+     var cx=gx*(mobile?1.03:1.07),cy=gy*1.04+(i%2?8:-8);
+     /* collage nunca sai da tela: limita o centro pelo card escalado */
+     var maxX=Math.max(0,W/2-margin-cardW*sc/2),maxY=Math.max(0,H/2-10-cardH*sc/2);
+     cx=Math.min(maxX,Math.max(-maxX,cx));
+     cy=Math.min(maxY,Math.max(-maxY,cy));
+     collage.push({x:cx,y:cy,rz:(i%2?1:-1)*(mobile?1.4:2.4),sc:sc});
    });
  }
  layout();addEventListener('resize',layout);
@@ -771,9 +773,11 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
    var heroVisible=r.bottom>0&&r.top<innerHeight;
    els.forEach(function(d,i){
      var side=i%2?1:-1;
-     var et=Math.min(1,Math.max(0,(p-i*.025)/.40));
+     var stepE=Math.min(.025,.22/Math.max(1,els.length-1));
+     var et=Math.min(1,Math.max(0,(p-i*stepE)/.40));
      var e=.5*et+.5*(et*et*(3-2*et));       /* surge logo no 1o scroll */
-     var s=sm(0,1,Math.min(1,Math.max(0,settle*1.35-i*.06)));
+     var stepS=Math.min(.06,.45/Math.max(1,els.length-1));
+     var s=sm(i*stepS,i*stepS+.55,settle); /* ultimo card assenta 100% */
      var c=collage[i],g=grid[i];
      var startX=side*(W/2+cardW*.52+10);        /* totalmente fora da visao (largura projetada em perspectiva) */
      var startY=c.y+(side>0?44:-44);
