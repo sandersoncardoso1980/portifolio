@@ -377,15 +377,15 @@ footer a{padding:8px 0}footer a:hover{color:var(--acc)}
       <button type="button" data-goto="marea"><b>14</b>MARÉA Resort &amp; Spa — Demonstração</button>
     </nav>
     <div class="filters reveal" role="group" aria-label="Filtrar projetos por categoria">
-      <button type="button" data-filter="all" aria-pressed="true">Todos<sup>33</sup></button>
+      <button type="button" data-filter="all" aria-pressed="true">Todos<sup>34</sup></button>
       <button type="button" data-filter="web" aria-pressed="false">Web · Landing Pages<sup>15</sup></button>
-      <button type="button" data-filter="apps" aria-pressed="false">Aplicações e SaaS<sup>6</sup></button>
+      <button type="button" data-filter="apps" aria-pressed="false">Aplicações e SaaS<sup>7</sup></button>
       <button type="button" data-filter="design" aria-pressed="false">Design Gráfico<sup>3</sup></button>
       <button type="button" data-filter="ia" aria-pressed="false">IA e Experimentos<sup>4</sup></button>
       <button type="button" data-filter="motion" aria-pressed="false">Vídeos e Motion<sup>5</sup></button>
     </div>
     <div class="car-bar">
-      <span class="car-count" aria-live="polite"><b id="car-now">01</b> / <span id="car-total">33</span></span>
+      <span class="car-count" aria-live="polite"><b id="car-now">01</b> / <span id="car-total">34</span></span>
       <span class="car-prog" aria-hidden="true"><i id="car-prog-fill"></i></span>
       <span class="car-arrows">
         <button type="button" id="car-prev" aria-label="Projeto anterior">←</button>
@@ -525,6 +525,7 @@ var P=[
 {id:'scrollmar',name:"Scrolltelling — Mar D'Morros",cat:'Motion · Scrolltelling',img:'assets/asset-83d09cea47.jpg',url:'https://mardmorros.vercel.app/?v=2',status:'No ar',desc:'O vídeo da cervejaria convertido em 120 quadros que avançam e voltam com o gesto de rolar.',goal:'Dar ritmo de show à navegação.',sol:'Extração de quadros e reprodução controlada pelo scroll, reversível.',tech:'JavaScript · Vídeo · Motion'},
 {id:'videolagoa',name:'Vídeo — Hotel Fazenda Da Lagoa',cat:'Motion · Vídeo',img:'assets/asset-840adc0731.jpg',video:'assets/asset-80f83c35d6.bin',url:'https://hoteldalagoa.vercel.app/#topo',status:'No ar',desc:'Filme da lagoa espelhada abrindo a experiência do hotel fazenda.',goal:'Desacelerar o visitante nos primeiros segundos.',sol:'Vídeo em tela cheia com texto editorial sobreposto.',tech:'Vídeo · Direção de arte'},
 {id:'videosads',name:'Vídeos Publicitários',cat:'Motion · Publicidade',status:'Trabalhos realizados',desc:'Vídeos publicitários cinematográficos e animações de produtos para campanhas.',goal:'Parar o dedo e contar a oferta em segundos.',sol:'Roteiro curto, imagem cinematográfica e produto como herói.',tech:'Motion design · IA · Edição'},
+{id:'barbeariaapp',name:'Linha & Lâmina — App de Barbearia',cat:'Aplicação · Agendamento',status:'Demonstração',img:'assets-novos-20261221/barbearia-app.svg',desc:'App completo de barbearia fictícia: agendamento em uma tela, login de administração, CRUD de serviços e profissionais e relatório de agendamentos.',goal:'Cliente agenda sozinho em segundos e o dono enxerga agenda, receita e equipe num painel só.',sol:'Profissional, serviço, data e hora numa tela; painel com agenda, relatório com filtros e exportação, horários, folgas e bloqueios — paleta hard rock vintage.',tech:'Aplicação web · Agendamento · Painel admin · Supabase'},
 {id:'laf360',name:'LAF360',cat:'Aplicação · Comércio Local',status:'Em desenvolvimento',desc:'Shopping digital de Conselheiro Lafaiete: lojas, promoções e serviços num só lugar, com vitrine para lojistas e selo VIP. Em breve.',goal:'Dar ao comércio da cidade uma vitrine digital única, onde o morador encontra tudo sem sair do bairro — nem da tela.',sol:'Plataforma de descoberta local com lojas, ofertas e serviços, e destaque VIP para lojistas parceiros.',tech:'Aplicação web · Comércio local · IA aplicada'},
 {id:'lisboa',name:'Lisboa — City Branding',cat:'Branding de Destino',status:'Conceito',desc:'City branding conceitual de Lisboa: identidade de destino pensada para a cidade ser lembrada, fotografada e desejada.',goal:'Traduzir o espírito de uma cidade em um sistema visual reconhecível em qualquer ponto de contato.',sol:'Conceito de marca de destino com linguagem gráfica, cores e aplicações urbanas.',tech:'Branding · Direção de arte · Conceito'},
 {id:'festacolheita',name:'Festa da Colheita',cat:'Design Gráfico · Evento',status:'Trabalho realizado',desc:'Flyers da Festa da Colheita de Entre Rios de Minas em versões street, retrô e divertida — a mesma festa, três energias.',goal:'Falar com públicos diferentes do mesmo evento sem perder a identidade da festa.',sol:'Sistema de flyers com três linguagens visuais sobre a mesma base de informação.',tech:'Design gráfico · Impresso · Social media'},
@@ -538,12 +539,12 @@ var byId={};P.forEach(function(p){byId[p.id]=p});
 /* ================= CARROSSEL DE PROJETOS ================= */
 /* Todos os projetos entram, começando pelos 14 sites no ar (inclui os 11 da abertura). */
 var ORDER=['nobreza','lagoa','mardmorros','julliana','alex','odonto','corpus','cetaf','mirante','walnut','orvalho','egp','vhostel','marea','sorveteria',
- 'laf360','odontopro','pykids','pricesearch','cardapio','marketplace',
+ 'barbeariaapp','laf360','odontopro','pykids','pricesearch','cardapio','marketplace',
  'festacolheita','lisboa','pacotes',
  'promptstudio','iabiblica','automotivas','campanhas',
  'filmenobreza','scrollmar','videolagoa','videosmarcas','videosads'];
 var GROUP={nobreza:'web',lagoa:'web',mardmorros:'web',julliana:'web',alex:'web',mirante:'web',odonto:'web',corpus:'web',cetaf:'web',walnut:'web',orvalho:'web',egp:'web',vhostel:'web',marea:'web',sorveteria:'web',
- laf360:'apps',odontopro:'apps',pykids:'apps',pricesearch:'apps',cardapio:'apps',marketplace:'apps',
+ barbeariaapp:'apps',laf360:'apps',odontopro:'apps',pykids:'apps',pricesearch:'apps',cardapio:'apps',marketplace:'apps',
  festacolheita:'design',lisboa:'design',pacotes:'design',
  promptstudio:'ia',iabiblica:'ia',automotivas:'ia',campanhas:'ia',
  filmenobreza:'motion',scrollmar:'motion',videolagoa:'motion',videosmarcas:'motion',videosads:'motion'};
